@@ -2,7 +2,11 @@
 
 ## 1. Purpose
 
-This document records the structure of the Kometa YAML source used by PrideMediaDB and defines how it should be interpreted during catalogue import.
+This document records the structure of the Kometa YAML source currently used to manage LGBTQ+ film collections in Plex. The source provides an existing, structured catalogue of films and collections; which offers a valuable starting point for developing the PrideMediaDB database.
+
+The document explains how the source is structured, which information can be reused, and how it should be interpreted during catalogue import. Although the YAML was originally created for Plex collection management, PrideMediaDB will use it as an initial data source, adapting its contents to the requirements of a standalone film catalogue and database.
+
+The original source must remain unchanged by the importer.
 
 The source is:
 
@@ -12,18 +16,19 @@ The original source must remain unchanged by the importer.
 
 ## 2. AI assistance, accessibility and learning
 
-This work was undertaken with **_substantial assistance from AI tools_**. AI guidance was an important part of making this technical investigation achievable, providing support with tasks that would otherwise have presented significant barriers to independent completion.
+This work was undertaken with **_substantial assistance from AI tools_**. AI guidance was an important part of making this part achievable, providing support with tasks that would otherwise have presented significant barriers to independent completion.
 
 AI assistance was used to:
 
 - Explain unfamiliar technical concepts, YAML structures and Python behaviour.
 - Develop and refine commands to inspect and analyse the source data.
 - Help identify patterns, inconsistencies and potential data-quality issues.
-- Explore Kometa configuration behaviour and external metadata sources.
+- Explore the Kometa configuration behaviour and external metadata sources.
 - Consider alternative approaches to catalogue importing, data modelling and source reconciliation.
 - Translate the findings into documented requirements and potential implementation decisions.
+- Keep notes of progression to use in these documents.
 
-The work remained directed by the project owner. Commands were run within the project environment, their outputs were reviewed, and findings were considered against the actual source data. Decisions about the project's requirements, data integrity, catalogue eligibility and intended behaviour were made through that collaborative process.
+The work remained by myself. Commands were run within the project environment, their outputs were reviewed, and findings were considered against the actual source data. Decisions about the project's requirements, data integrity, catalogue eligibility and intended behaviour were made through that collaborative process.
 
 AI-generated explanations, suggestions and code are treated as assistance rather than automatically verified facts. Where appropriate, findings are checked against the source YAML, command output, relevant technical documentation and subsequent automated tests.
 
@@ -84,14 +89,13 @@ The remaining collections are overlapping groupings of films from the master cat
 Examples include:
 
 - Boys on Film collections
-- Short-film collections
-- Horror collections
 - Christmas collections
-- Themed collections
 - Film and television series collections
+- Horror collections
+- Short-film collections
+- Themed collections
 
-A film can belong to multiple secondary collections.
-
+Note: A film can belong to multiple secondary collections; 
 Collection membership must therefore be represented separately from film identity.
 
 A film should not become multiple film records merely because it appears in several collections.
