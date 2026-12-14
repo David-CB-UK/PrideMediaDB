@@ -3,55 +3,55 @@
 
 :root {
 
-    /* --- Dark Theme Colours --- */
+/* --- Dark Theme Colours --- */
 
-    --page-bg: #061522;
-    --surface: #102A3A;
-    --raised-surface: #234255;
-    --text-primary: #F5F7FA;
-    --accent: #F4C430;
-
-
-    /* --- Light Theme Colours --- */
-
-    --light-page-bg: #F3F6F9;
-    --light-surface: #FFFFFF;
-    --light-raised-surface: #D6E1E9;
-    --light-text-primary: #0B1B29;
-    --light-accent: #DFAF00;
+--page-bg: #061522;
+--surface: #102A3A;
+--raised-surface: #234255;
+--text-primary: #F5F7FA;
+--accent: #F4C430;
 
 
-    /* --- Secondary Visual Accents --- */
+/* --- Light Theme Colours --- */
 
-    --blue: #3B96D2;
-    --cyan: #00D7E6;
-    --purple: #7147E8;
-    --pink: #F72C8A;
-    --green: #36D27A;
-    --red: #F0445A;
+--light-page-bg: #F3F6F9;
+--light-surface: #FFFFFF;
+--light-raised-surface: #D6E1E9;
+--light-text-primary: #0B1B29;
+--light-accent: #DFAF00;
 
 
-    /* --- Rainbow Gradient --- */
+/* --- Secondary Visual Accents --- */
 
-    --rainbow-gradient: linear-gradient(
-        90deg,
-        #F72585 0%,
-        #FF4D6D 12%,
-        #FF8A3D 25%,
-        #FFD166 38%,
-        #43D17A 50%,
-        #16D4D4 63%,
-        #3B82F6 76%,
-        #6D4AFF 88%,
-        #D946EF 100%
-    );
+--blue: #3B96D2;
+--cyan: #00D7E6;
+--purple: #7147E8;
+--pink: #F72C8A;
+--green: #36D27A;
+--red: #F0445A;
 
-    /* --- Functional Colours --- */
 
-    --success: #2E8B57;
-    --warning: #D8A600;
-    --danger: #C0392B;
-    --info: #3B82F6;
+/* --- Rainbow Gradient --- */
+
+--rainbow-gradient: linear-gradient(
+    90deg,
+    #F72585 0%,
+    #FF4D6D 12%,
+    #FF8A3D 25%,
+    #FFD166 38%,
+    #43D17A 50%,
+    #16D4D4 63%,
+    #3B82F6 76%,
+    #6D4AFF 88%,
+    #D946EF 100%
+);
+
+/* --- Functional Colours --- */
+
+--success: #2E8B57;
+--warning: #D8A600;
+--danger: #C0392B;
+--info: #3B82F6;
 }
 
 /* --- Global Styles --- */
@@ -86,6 +86,31 @@
     display: inline-block;
 }
 
+/* Rainbow underline for the active navigation page */
+.nav-link.active {
+    position: relative;
+    display: inline-block;
+    width: max-content;
+}
+
+.nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 0.25rem;
+    right: 0.25rem;
+    bottom: 0.35rem;
+    height: 3px;
+    background: var(--rainbow-gradient);
+    border-radius: 2px;
+}
+
+/* Slightly shorten the active Nav underline on desktop */
+@media (min-width: 992px) {
+    .nav-link.active::after {
+        left: 0.4rem;
+        right: 0.4rem;
+    }
+}
 
 /* Right-align navigation links in the collapsed mobile menu */
 @media (max-width: 991.98px) {
@@ -95,7 +120,7 @@
     }
     #mainNavbar .nav-link {
         text-align: right;
-        width: 100%;
+        width: auto;
     }
     /* Position hamburger icon on the right */
     .navbar .navbar-toggler {
@@ -141,3 +166,4 @@
 
 
 /* --- Responsive Design --- */
+
