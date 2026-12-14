@@ -62,6 +62,42 @@
 
 /* --- Header & Navigation --- */
 
+/* Keep the navigation logos at a consistent size */
+.logo-for-light-theme,
+.logo-for-dark-theme {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Show the dark-theme logo by default */
+.logo-for-dark-theme {
+    display: inline-block;
+}
+.logo-for-light-theme {
+    display: none;
+}
+
+/* Switch logos when light theme is active */
+[data-bs-theme="light"] .logo-for-dark-theme {
+    display: none;
+}
+[data-bs-theme="light"] .logo-for-light-theme {
+    display: inline-block;
+}
+
+
+/* Right-align navigation links in the collapsed mobile menu */
+@media (max-width: 991.98px) {
+    #mainNavbar .navbar-nav {
+        align-items: flex-end;
+        text-align: right;
+    }
+    #mainNavbar .nav-link {
+        text-align: right;
+        width: 100%;
+    }
+}
 
 /* --- Main Content --- */
 

@@ -1,0 +1,60 @@
+{% url 'home' as home_url %}
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Discover, explore and celebrate LGBTQ+ cinema.">
+        <title>{% block title %}PrideMediaDB{% endblock title %}</title>
+
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- CSS Style sheet-->
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+        {% block extra_css %}
+        {% endblock extra_css %}
+    </head>
+    <body>
+        <!-- Main navigation bar: containing branding, page links and user controls -->
+        <nav class="navbar navbar-expand-lg">
+        <!-- Mobile navigation toggle button -->
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+            <div class="container-fluid px-4">
+                <!-- Dark logo image for light theme -->
+                <img src="{% static 'images/pridemediadb-logo-dark.png' %}" alt="PrideMediaDB" class="logo-for-dark-theme me-3">
+                <!-- Light logo image for dark theme -->
+                <img src="{% static 'images/pridemediadb-logo-light.png' %}" alt="PrideMediaDB" class="logo-for-light-theme me-3">
+                
+                <div class="collapse navbar-collapse justify-content-lg-start" id="mainNavbar">
+                    <div class="navbar-nav">
+                        <!-- Main site navigation links -->
+                        <a class="nav-link" href="{{ home_url }}">Home</a>
+                        <a class="nav-link" href="#">Browse Films</a>
+                        <a class="nav-link" href="#">Collections</a>
+                        <a class="nav-link" href="#">About</a>
+                    </div>
+                </div>
+            
+            </div>
+        </nav>
+
+
+
+        <!-- Bootstrap JavaScript bundle: enables the responsive navbar toggle -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
