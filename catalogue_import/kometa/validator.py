@@ -1,8 +1,21 @@
+"""
+AI Assistance Acknowledgement
+
+ChatGPT was used as a support tool during development to explain
+programming concepts, suggest code improvements and assist with
+troubleshooting and testing.
+
+AI-generated code suggestions were reviewed and tested during
+development. The use of AI was to support the learner's understanding
+and implementation, not to independently complete the project or
+produce the assignment as a whole.
+"""
+
 
 """
 Validation functions for the Kometa catalogue source.
 
-Note that Python's built-in regular expression module is used to check whether an IMDb identifier follows a particular text pattern. 
+Note that Python's built-in regular expression module is used to check whether an IMDb identifier follows a particular text pattern.
 """
 
 import re
@@ -83,12 +96,16 @@ def get_master_catalogue_report(data):
     valid_ids = []
     missing_ids = 0
     invalid_ids = 0
+    id_positions = {}
 
-    for imdb_id in imdb_ids:
+    for position, imdb_id in enumerate(imdb_ids, start=1):
         if imdb_id is None:
             missing_ids += 1
         elif re.fullmatch(r"tt\d+", str(imdb_id)):
             valid_ids.append(imdb_id)
+
+            # Record every position where this ID appears.
+            id_positions.setdefault(imdb_id, []).append(position)
         else:
             invalid_ids += 1
 
@@ -109,6 +126,13 @@ def get_master_catalogue_report(data):
         if count > 1
     )
 
+    # Record the positions of IDs that appear more than once.
+    duplicate_id_locations = {
+        imdb_id: positions
+        for imdb_id, positions in id_positions.items()
+        if len(positions) > 1
+    }
+
     return {
         "total_entries": len(imdb_ids),
         "valid_ids": len(valid_ids),
@@ -116,4 +140,5 @@ def get_master_catalogue_report(data):
         "invalid_ids": invalid_ids,
         "duplicate_ids": duplicate_ids,
         "duplicate_occurrences": duplicate_occurrences,
+        "duplicate_id_locations": duplicate_id_locations,
     }

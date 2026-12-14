@@ -4,4 +4,7 @@ psycopg==3.3.9
 psycopg-binary==3.3.9
 python-dotenv==1.2.4
 sqlparse==0.6.1
+# Parses YAML and supports our existing duplicate-key validation
 PyYAML==6.0.4
+# Preserves comments, formatting and source-line information needed to retain catalogue annotations and provenance.
+ruamel.yaml==0.19.1

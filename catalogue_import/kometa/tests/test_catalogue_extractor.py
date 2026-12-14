@@ -1,3 +1,16 @@
+"""
+AI Assistance Acknowledgement
+
+ChatGPT was used as a support tool during development to explain
+programming concepts, suggest code improvements and assist with
+troubleshooting and testing.
+
+AI-generated code suggestions were reviewed and tested during
+development. The use of AI was to support the learner's understanding
+and implementation, not to independently complete the project or
+produce the assignment as a whole.
+"""
+
 
 from django.test import SimpleTestCase
 
@@ -113,7 +126,7 @@ class TestCatalogueExtractor(SimpleTestCase):
                 {
                     "collection": "Test Collection",
                     "imdb_id": "tt0000001",
-                    "position": 0
+                    "position": 0,
                 },
                 {
                     "collection": "Test Collection",
@@ -174,7 +187,7 @@ class TestCatalogueExtractor(SimpleTestCase):
 
         with self.assertRaises(ValueError):
             extract_imdb_memberships(data)
-        
+
     def test_discover_collection_builder_types(self):
         """Identify all builder types used by each collection."""
 
@@ -219,59 +232,216 @@ class TestCatalogueExtractor(SimpleTestCase):
             },
         ]
 
-        self.assertEqual(result, expected)    
-def discover_collection_builders(data):
-    """
-    Identify the builder types used by each Kometa collection.
+        self.assertEqual(result, expected)
 
-    Args:
-        data: Parsed Kometa YAML data.
 
-    Returns:
-        A list of dictionaries containing collection names
-        and the builder types used by each collection.
+    def test_source_appearances_keep_active_and_inactive_separate(self):
+        from io import StringIO
+        from ruamel.yaml import YAML
+        from catalogue_import.kometa.extractor import (
+            extract_source_appearances
+        )
 
-    Raises:
-        ValueError: If a collection has an invalid structure.
-    """
+        source = """collections:
+  Test Collection:
+    imdb_id:
+      - tt0000001 # First film
+      # - tt0000002 # Inactive film
+      - tt0000003 # Third film
+"""
 
-    # These are the collection builder types used by Kometa.
-    builder_types = {
-        "imdb_id",
-        "imdb_list",
-        "tmdb_collection",
-        "tmdb_list",
-        "tmdb_person",
-        "tvdb_list",
-        "tvdb_show",
-        "smart_filter",
-    }
+        yaml = YAML(typ="rt")
+        data = yaml.load(StringIO(source))
 
-    # Get the collections from the parsed YAML data.
-    collections = data.get("collections", {})
+        result = extract_source_appearances(data)
 
-    # Store the discovered builders for each collection.
-    results = []
+        self.assertEqual(
+            ["tt0000001", "tt0000003"],
+            [entry["imdb_id"] for entry in result["active"]]
+        )
 
-    # Check each collection.
-    for collection_name, collection_data in collections.items():
+        self.assertEqual(
+            [4, 6],
+            [entry["source_line"] for entry in result["active"]]
+        )
 
-        # Check that each collection contains a dictionary.
-        if not isinstance(collection_data, dict):
-            raise ValueError(
-                f"Collection '{collection_name}' must be a dictionary."
-            )
+        self.assertEqual(1, len(result["inactive"]))
+        self.assertEqual("tt0000002", result["inactive"][0]["imdb_id"])
+        self.assertEqual(5, result["inactive"][0]["source_line"])
 
-        # Identify builder types while preserving their source order.
-        builders = [
-            key for key in collection_data
-            if key in builder_types
-        ]
+        self.assertNotIn(
+            "tt0000002",
+            result["active"][0]["raw_comment"]
+        )
 
-        # Add the collection and its builders to the results.
-        results.append({
-            "collection": collection_name,
-            "builders": builders,
-        })
 
-    return results
+    def test_extract_collection_configuration_separates_data(self):
+        from io import StringIO
+        from ruamel.yaml import YAML
+        from catalogue_import.kometa.extractor import (
+            extract_collection_configuration
+        )
+
+        source = """collections:
+            Combined Collection:
+                imdb_id:
+                - tt0000001
+                tmdb_collection: 102008
+                smart_filter:
+                    all:
+                        label: LGBTQ+
+                        duration.gte: 10
+                summary: A test collection
+                item_genre:
+                - LGBTQ+
+                item_label:
+                - LGBTQ+
+                - Short
+                url_poster: "https://example.com/poster.jpg"
+                file_poster: /config/assets/test.jpg
+                sort_title: "!Test"
+                collection_order: release
+                template:
+                    name: Collection
+            """
+
+        yaml = YAML(typ="rt")
+        data = yaml.load(StringIO(source))
+
+        result = extract_collection_configuration(data)
+
+        collection = result["collections"][0]
+
+        self.assertEqual(
+            collection["membership_sources"],
+            {
+                "imdb_id": ["tt0000001"],
+                "tmdb_collection": 102008,
+            }
+        )
+
+        self.assertEqual(
+            collection["collection_metadata"],
+            {
+                "summary": "A test collection",
+                "url_poster": "https://example.com/poster.jpg",
+            }
+        )
+
+        self.assertEqual(
+            collection["item_updates"],
+            {
+                "item_genre": ["LGBTQ+"],
+                "item_label": ["LGBTQ+", "Short"],
+            }
+        )
+
+        self.assertEqual(
+            collection["kometa_settings"],
+            {
+                "file_poster": "/config/assets/test.jpg",
+                "sort_title": "!Test",
+                "collection_order": "release",
+                "template": {"name": "Collection"},
+            }
+        )
+
+        self.assertEqual(collection["other_settings"], {})
+
+        self.assertNotIn(
+            "smart_filter",
+            collection["membership_sources"]
+        )
+
+    def test_extract_external_membership_sources(self):
+        from catalogue_import.kometa.extractor import (
+        extract_external_membership_sources
+        )
+
+        data = {
+            "collections": {
+                "Test Collection": {
+                    "imdb_list": [
+                        "ls123456789",
+                        "ls987654321",
+                    ],
+                    "tmdb_collection": 102008,
+                    "tmdb_list": 1211632,
+                    "tvdb_list": "https://thetvdb.com/series/heartstopper",
+                    "tvdb_show": "395494,",
+                }
+            }
+        }
+
+        result = extract_external_membership_sources(data)
+
+        self.assertEqual(len(result), 6)
+
+        self.assertEqual(
+            result[0],
+            {
+                "collection": "Test Collection",
+                "source_type": "imdb_list",
+                "source_value": "ls123456789",
+                "position": 0,
+                "source_line": None,
+                "raw_comment": None,
+            }
+        )
+
+        self.assertEqual(
+            result[1]["source_value"],
+            "ls987654321"
+        )
+
+        self.assertEqual(
+            result[2]["source_type"],
+            "tmdb_collection"
+        )
+
+        self.assertEqual(
+            result[3]["source_type"],
+            "tmdb_list"
+        )
+
+        self.assertEqual(
+            result[4]["source_type"],
+            "tvdb_list"
+        )
+
+        self.assertEqual(
+            result[5]["source_type"],
+            "tvdb_show"
+        )
+
+
+    def test_external_sources_preserve_source_locations(self):
+        from io import StringIO
+        from ruamel.yaml import YAML
+        from catalogue_import.kometa.extractor import (
+            extract_external_membership_sources
+        )
+
+        source = """collections:
+        Test Collection:
+            imdb_list:
+            - ls123456789 # Primary IMDb list
+            tmdb_collection: 102008 # TMDb collection reference
+        """
+
+        yaml = YAML(typ="rt")
+        data = yaml.load(StringIO(source))
+
+        result = extract_external_membership_sources(data)
+
+        self.assertEqual(result[0]["source_line"], 4)
+        self.assertEqual(
+            result[0]["raw_comment"],
+            "# Primary IMDb list"
+        )
+
+        self.assertEqual(result[1]["source_line"], 5)
+        self.assertEqual(
+            result[1]["raw_comment"],
+            "# TMDb collection reference"
+        )

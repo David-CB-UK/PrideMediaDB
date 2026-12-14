@@ -732,6 +732,13 @@ The following technologies, frameworks, APIs and development tools were used dur
 
 ### Frameworks and Libraries
 
+The project uses the following Python libraries to process the existing Kometa YAML catalogue:
+
+| Library | Purpose |
+|---------|---------|
+| **[PyYAML](https://pyyaml.org/)** | Parses the Kometa YAML source. A custom `UniqueKeyLoader`, based on `yaml.SafeLoader`, detects duplicate mapping keys so they can be identified during import. |
+| **[ruamel.yaml](https://yaml.dev/doc/ruamel.yaml/)** | Loads the YAML in round-trip mode, preserving comments and formatting and retaining source-line information needed to record catalogue annotations and provenance. |
+
 [Back to top](#pridemediadb)
 
 ---

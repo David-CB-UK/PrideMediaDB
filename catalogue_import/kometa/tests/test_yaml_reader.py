@@ -1,3 +1,16 @@
+"""
+AI Assistance Acknowledgement
+
+ChatGPT was used as a support tool during development to explain
+programming concepts, suggest code improvements and assist with
+troubleshooting and testing.
+
+AI-generated code suggestions were reviewed and tested during
+development. The use of AI was to support the learner's understanding
+and implementation, not to independently complete the project or
+produce the assignment as a whole.
+"""
+
 
 """
 Tests for the Kometa YAML Reader.
