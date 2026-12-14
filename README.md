@@ -699,6 +699,7 @@ The following technologies, frameworks, APIs and development tools were used dur
 | **[RealFaviconGenerator](https://realfavicongenerator.net/)** | Used to generate the favicon package and platform-specific icons from the completed project logo. |
 | **ChatGPT** | Used as an AI-assisted learning and development tool to discuss implementation approaches, **TODO:** add more as relevant |
 | **[ERD Plus](https://erdplus.com/)** | As noted in [Database Design](#database-design) section; it was used to create two initial database-design diagrams and explore the proposed entities, attributes and relationships. |
+| **[Pixelcut](https://www.pixelcut.ai/)** | Used to remove the background and create transparent edges for the logo image. |
 
 
 <!-- **TODO:**
