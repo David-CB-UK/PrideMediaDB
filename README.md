@@ -194,6 +194,8 @@ The current planning baseline allocates development effort as follows:
 - **Could Have (20%)** – Desirable features to implement if time allows.
 - **Won't Have** – Features excluded from the current assessed project scope and reserved for potential future development.
 
+_Note:_ Features classified as Won't Have are recorded separately in the GitHub Project Board's Won't Do column to make the agreed exclusions clear and distinguish them from active development work.
+
 For the complete prioritised requirements and user stories, see the [Project Backlog](docs/project-backlog.md).
 
 [Back to top](#pridemediadb)
@@ -700,6 +702,7 @@ The following technologies, frameworks, APIs and development tools were used dur
 | **ChatGPT** | Used as an AI-assisted learning and development tool to discuss implementation approaches, **TODO:** add more as relevant |
 | **[ERD Plus](https://erdplus.com/)** | As noted in [Database Design](#database-design) section; it was used to create two initial database-design diagrams and explore the proposed entities, attributes and relationships. |
 | **[Pixelcut](https://www.pixelcut.ai/)** | Used to remove the background and create transparent edges for the logo image. |
+| **[ImgBot](https://imgbot.net/)** | Automated image optimisation to reduce image file sizes and improve website loading performance -_free for open source projects_. |
 
 
 <!-- **TODO:**
