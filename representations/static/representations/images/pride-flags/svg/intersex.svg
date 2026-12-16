@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="320" viewBox="0 0 512 320">
+  <defs>
+    <clipPath id="roundedClip">
+      <rect x="0" y="0" width="512" height="320" rx="30" ry="30"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#roundedClip)">
+    <rect width="512" height="320" fill="#F5BF18"/>
+    <circle cx="256.0" cy="160.0" r="80" fill="none" stroke="#8C258C" stroke-width="18"/>
+  </g>
+</svg>

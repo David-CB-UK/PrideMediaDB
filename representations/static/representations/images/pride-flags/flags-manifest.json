@@ -1,0 +1,476 @@
+{
+  "version": "3.0.0",
+  "count": 47,
+  "flags": [
+    {
+      "id": "rainbow",
+      "name": "Traditional 6-Stripe Rainbow",
+      "category": "umbrella",
+      "svg": "svg/rainbow.svg",
+      "png": "png/rainbow.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "rainbow-1978",
+      "name": "Original 8-Stripe Rainbow (1978)",
+      "category": "umbrella",
+      "svg": "svg/rainbow-1978.svg",
+      "png": "png/rainbow-1978.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "philadelphia-poc",
+      "name": "Philadelphia People of Color",
+      "category": "umbrella",
+      "svg": "svg/philadelphia-poc.svg",
+      "png": "png/philadelphia-poc.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "progress-pride",
+      "name": "Progress Pride",
+      "category": "umbrella",
+      "svg": "svg/progress-pride.svg",
+      "png": "png/progress-pride.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "progress-pride-intersex",
+      "name": "Intersex-Inclusive Progress Pride",
+      "category": "umbrella",
+      "svg": "svg/progress-pride-intersex.svg",
+      "png": "png/progress-pride-intersex.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "queer",
+      "name": "Queer",
+      "category": "umbrella",
+      "svg": "svg/queer.svg",
+      "png": "png/queer.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "bisexual",
+      "name": "Bisexual",
+      "category": "sexual-orientation",
+      "svg": "svg/bisexual.svg",
+      "png": "png/bisexual.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "pansexual",
+      "name": "Pansexual",
+      "category": "sexual-orientation",
+      "svg": "svg/pansexual.svg",
+      "png": "png/pansexual.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "lesbian",
+      "name": "Lesbian (Sunset 5-Stripe)",
+      "category": "sexual-orientation",
+      "svg": "svg/lesbian.svg",
+      "png": "png/lesbian.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "lesbian-labrys",
+      "name": "Lesbian (Labrys)",
+      "category": "sexual-orientation",
+      "svg": "svg/lesbian-labrys.svg",
+      "png": "png/lesbian-labrys.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "gay-men",
+      "name": "Gay Men (Vincian / MLM)",
+      "category": "sexual-orientation",
+      "svg": "svg/gay-men.svg",
+      "png": "png/gay-men.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "asexual",
+      "name": "Asexual",
+      "category": "sexual-orientation",
+      "svg": "svg/asexual.svg",
+      "png": "png/asexual.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "demisexual",
+      "name": "Demisexual",
+      "category": "sexual-orientation",
+      "svg": "svg/demisexual.svg",
+      "png": "png/demisexual.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "polysexual",
+      "name": "Polysexual",
+      "category": "sexual-orientation",
+      "svg": "svg/polysexual.svg",
+      "png": "png/polysexual.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "omnisexual",
+      "name": "Omnisexual",
+      "category": "sexual-orientation",
+      "svg": "svg/omnisexual.svg",
+      "png": "png/omnisexual.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "abrosexual",
+      "name": "Abrosexual",
+      "category": "sexual-orientation",
+      "svg": "svg/abrosexual.svg",
+      "png": "png/abrosexual.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "greysexual",
+      "name": "Greysexual (Gray-Asexual)",
+      "category": "sexual-orientation",
+      "svg": "svg/greysexual.svg",
+      "png": "png/greysexual.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "aceflux",
+      "name": "Aceflux",
+      "category": "sexual-orientation",
+      "svg": "svg/aceflux.svg",
+      "png": "png/aceflux.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "androsexual",
+      "name": "Androsexual",
+      "category": "sexual-orientation",
+      "svg": "svg/androsexual.svg",
+      "png": "png/androsexual.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "reciprosexual",
+      "name": "Reciprosexual",
+      "category": "sexual-orientation",
+      "svg": "svg/reciprosexual.svg",
+      "png": "png/reciprosexual.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "sapphic",
+      "name": "Sapphic",
+      "category": "sexual-orientation",
+      "svg": "svg/sapphic.svg",
+      "png": "png/sapphic.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "achillean",
+      "name": "Achillean",
+      "category": "sexual-orientation",
+      "svg": "svg/achillean.svg",
+      "png": "png/achillean.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "transgender",
+      "name": "Transgender",
+      "category": "gender-identity",
+      "svg": "svg/transgender.svg",
+      "png": "png/transgender.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "non-binary",
+      "name": "Non-Binary",
+      "category": "gender-identity",
+      "svg": "svg/non-binary.svg",
+      "png": "png/non-binary.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "genderqueer",
+      "name": "Genderqueer",
+      "category": "gender-identity",
+      "svg": "svg/genderqueer.svg",
+      "png": "png/genderqueer.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "genderfluid",
+      "name": "Genderfluid",
+      "category": "gender-identity",
+      "svg": "svg/genderfluid.svg",
+      "png": "png/genderfluid.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "agender",
+      "name": "Agender",
+      "category": "gender-identity",
+      "svg": "svg/agender.svg",
+      "png": "png/agender.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "bigender",
+      "name": "Bigender",
+      "category": "gender-identity",
+      "svg": "svg/bigender.svg",
+      "png": "png/bigender.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "demiboy",
+      "name": "Demiboy",
+      "category": "gender-identity",
+      "svg": "svg/demiboy.svg",
+      "png": "png/demiboy.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "demigirl",
+      "name": "Demigirl",
+      "category": "gender-identity",
+      "svg": "svg/demigirl.svg",
+      "png": "png/demigirl.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "intersex",
+      "name": "Intersex",
+      "category": "gender-identity",
+      "svg": "svg/intersex.svg",
+      "png": "png/intersex.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "two-spirit",
+      "name": "Two-Spirit",
+      "category": "gender-identity",
+      "svg": "svg/two-spirit.svg",
+      "png": "png/two-spirit.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "genderflux",
+      "name": "Genderflux",
+      "category": "gender-identity",
+      "svg": "svg/genderflux.svg",
+      "png": "png/genderflux.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "pangender",
+      "name": "Pangender",
+      "category": "gender-identity",
+      "svg": "svg/pangender.svg",
+      "png": "png/pangender.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "neutrois",
+      "name": "Neutrois",
+      "category": "gender-identity",
+      "svg": "svg/neutrois.svg",
+      "png": "png/neutrois.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "transmasculine",
+      "name": "Transmasculine",
+      "category": "gender-identity",
+      "svg": "svg/transmasculine.svg",
+      "png": "png/transmasculine.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "transfeminine",
+      "name": "Transfeminine",
+      "category": "gender-identity",
+      "svg": "svg/transfeminine.svg",
+      "png": "png/transfeminine.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "aromantic",
+      "name": "Aromantic",
+      "category": "romantic-and-subculture",
+      "svg": "svg/aromantic.svg",
+      "png": "png/aromantic.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "aroace",
+      "name": "Aroace (Aromantic Asexual)",
+      "category": "romantic-and-subculture",
+      "svg": "svg/aroace.svg",
+      "png": "png/aroace.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "polyamorous",
+      "name": "Polyamorous (Classic Pi)",
+      "category": "romantic-and-subculture",
+      "svg": "svg/polyamorous.svg",
+      "png": "png/polyamorous.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "polyamorous-tricolor",
+      "name": "Polyamorous (Tricolour Heart)",
+      "category": "romantic-and-subculture",
+      "svg": "svg/polyamorous-tricolor.svg",
+      "png": "png/polyamorous-tricolor.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "bear-brotherhood",
+      "name": "Bear Brotherhood",
+      "category": "romantic-and-subculture",
+      "svg": "svg/bear-brotherhood.svg",
+      "png": "png/bear-brotherhood.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "leather-bdsm",
+      "name": "Leather, Latex & BDSM",
+      "category": "romantic-and-subculture",
+      "svg": "svg/leather-bdsm.svg",
+      "png": "png/leather-bdsm.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "drag-pride",
+      "name": "Drag Pride",
+      "category": "romantic-and-subculture",
+      "svg": "svg/drag-pride.svg",
+      "png": "png/drag-pride.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "straight-ally",
+      "name": "Straight Ally",
+      "category": "romantic-and-subculture",
+      "svg": "svg/straight-ally.svg",
+      "png": "png/straight-ally.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "greyromantic",
+      "name": "Greyromantic (Gray-Aromantic)",
+      "category": "romantic-and-subculture",
+      "svg": "svg/greyromantic.svg",
+      "png": "png/greyromantic.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    },
+    {
+      "id": "aroflux",
+      "name": "Aroflux",
+      "category": "romantic-and-subculture",
+      "svg": "svg/aroflux.svg",
+      "png": "png/aroflux.png",
+      "width": 512,
+      "height": 320,
+      "borderRadius": 30
+    }
+  ]
+}

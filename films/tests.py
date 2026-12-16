@@ -1,6 +1,7 @@
 
 from django.test import TestCase
-from films.models import Film, Language, Representation
+from films.models import Film, Language
+from representations.models import Representation
 from django.db.models import ProtectedError
 from django.db import IntegrityError, transaction
 
@@ -147,57 +148,6 @@ class FilmModelTest(TestCase):
         self.assertEqual(representation.films.count(), 2)
         self.assertIn(film_one, representation.films.all())
         self.assertIn(film_two, representation.films.all())
-
-
-class RepresentationModelTest(TestCase):
-
-    def test_representation_creation(self):
-        representation = Representation.objects.create(
-            name="Bisexual",
-            code="Bi",
-            category="sexual_orientation",
-            definition="Attraction to more than one gender",
-        )
-
-        self.assertIsInstance(representation, Representation)
-        self.assertEqual(representation.name, "Bisexual")
-        self.assertEqual(representation.code, "Bi")
-        self.assertEqual(representation.category, "sexual_orientation")
-
-    def test_representation_string_representation(self):
-        representation = Representation.objects.create(
-            name="Non-binary",
-            code="NB",
-            category="gender_identity",
-            definition="A gender identity that is not exclusively male or female.",
-        )
-
-        self.assertEqual(str(representation), "Non-binary")
-
-    def test_nb_is_retained_as_non_binary_code(self):
-        representation = Representation.objects.create(
-            name="Non-binary",
-            code="NB",
-            category="gender_identity",
-            definition="A gender identity that is not exclusively male or female.",
-        )
-
-        self.assertEqual(representation.code, "NB")
-        self.assertEqual(representation.name, "Non-binary")
-
-    def test_representation_category_choices(self):
-        choices = Representation.CATEGORY_CHOICES
-        self.assertEqual(len(choices), 10)
-        self.assertIn(("sexual_orientation", "Sexual orientation"), choices)
-        self.assertIn(("gender_identity", "Gender identity"), choices)
-        self.assertIn(("romantic_orientation", "Romantic orientation"), choices)
-        self.assertIn(("sex_characteristics", "Sex characteristics"), choices)
-        self.assertIn(("broader_identity", "Broader identity"), choices)
-        self.assertIn(("gender_expression", "Gender expression"), choices)
-        self.assertIn(("performance_and_culture", "Performance and culture"), choices)
-        self.assertIn(("relationship_identity", "Relationship identity"), choices)
-        self.assertIn(("umbrella_classification", "Umbrella classification"), choices)
-        self.assertIn(("descriptive_metadata", "Descriptive metadata"), choices)
 
     def test_film_can_have_multiple_representations(self):
         film = Film.objects.create(title="Test Film")

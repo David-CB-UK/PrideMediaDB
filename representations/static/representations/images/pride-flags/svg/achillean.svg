@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="320" viewBox="0 0 512 320">
+  <defs>
+    <clipPath id="roundedClip">
+      <rect x="0" y="0" width="512" height="320" rx="30" ry="30"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#roundedClip)">
+    <rect x="0" y="0.00" width="512" height="107.27" fill="#7EC8E3"/>
+    <rect x="0" y="106.67" width="512" height="107.27" fill="#F9F9FB"/>
+    <rect x="0" y="213.33" width="512" height="107.27" fill="#7EC8E3"/>
+    <path d="M 244 190 L 256 213 L 268 190 Z" fill="#237A3A"/>
+    <circle cx="279.0" cy="160.0" r="12.5" fill="#2E9E4B"/>
+    <circle cx="274.6" cy="173.5" r="12.5" fill="#2E9E4B"/>
+    <circle cx="263.1" cy="181.9" r="12.5" fill="#2E9E4B"/>
+    <circle cx="248.9" cy="181.9" r="12.5" fill="#2E9E4B"/>
+    <circle cx="237.4" cy="173.5" r="12.5" fill="#2E9E4B"/>
+    <circle cx="233.0" cy="160.0" r="12.5" fill="#2E9E4B"/>
+    <circle cx="237.4" cy="146.5" r="12.5" fill="#2E9E4B"/>
+    <circle cx="248.9" cy="138.1" r="12.5" fill="#2E9E4B"/>
+    <circle cx="263.1" cy="138.1" r="12.5" fill="#2E9E4B"/>
+    <circle cx="274.6" cy="146.5" r="12.5" fill="#2E9E4B"/>
+    <circle cx="266.9" cy="163.6" r="9.5" fill="#52C46B"/>
+    <circle cx="258.4" cy="171.2" r="9.5" fill="#52C46B"/>
+    <circle cx="247.5" cy="167.7" r="9.5" fill="#52C46B"/>
+    <circle cx="245.1" cy="156.4" r="9.5" fill="#52C46B"/>
+    <circle cx="253.6" cy="148.8" r="9.5" fill="#52C46B"/>
+    <circle cx="264.5" cy="152.3" r="9.5" fill="#52C46B"/>
+    <circle cx="256.0" cy="160.0" r="6.5" fill="#237A3A"/>
+  </g>
+</svg>

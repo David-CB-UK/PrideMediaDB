@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="320" viewBox="0 0 512 320">
+  <defs>
+    <clipPath id="roundedClip">
+      <rect x="0" y="0" width="512" height="320" rx="30" ry="30"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#roundedClip)">
+    <rect x="0" y="0.00" width="512" height="53.93" fill="#EC2027"/>
+    <rect x="0" y="53.33" width="512" height="53.93" fill="#F57C20"/>
+    <rect x="0" y="106.67" width="512" height="53.93" fill="#F7D417"/>
+    <rect x="0" y="160.00" width="512" height="53.93" fill="#5CA838"/>
+    <rect x="0" y="213.33" width="512" height="53.93" fill="#2573BA"/>
+    <rect x="0" y="266.67" width="512" height="53.93" fill="#8C258C"/>
+    <circle cx="256.0" cy="160.0" r="94" fill="none" stroke="#F9F9FB" stroke-width="10"/>
+    <circle cx="256.0" cy="160.0" r="94" fill="none" stroke="#222226" stroke-width="3"/>
+    <path d="M 240.0 228.0 L 226.0 98.0 C 242.0 110.0, 250.0 142.0, 242.0 194.0 Z" fill="#F9F9FB" stroke="#222226" stroke-width="2.5"/>
+    <path d="M 272.0 228.0 L 286.0 98.0 C 270.0 110.0, 262.0 142.0, 270.0 194.0 Z" fill="#F9F9FB" stroke="#222226" stroke-width="2.5"/>
+  </g>
+</svg>

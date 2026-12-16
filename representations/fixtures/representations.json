@@ -1,0 +1,1382 @@
+[
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Gay",
+      "code": "G",
+      "category": "sexual_orientation",
+      "definition": "Attraction to the same gender; traditionally used for gay men in this catalogue.",
+      "aliases": [
+        "Gay man",
+        "Homosexual"
+      ],
+      "flag_name": "Gay Men (Vincian / MLM)",
+      "flag_reference": "svg/gay-men.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Lesbian",
+      "code": "L",
+      "category": "sexual_orientation",
+      "definition": "Women attracted to women; some non-binary people also use this identity.",
+      "aliases": [
+        "Lesbian woman"
+      ],
+      "flag_name": "Lesbian (Sunset 5-Stripe)",
+      "flag_reference": "svg/lesbian.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Bisexual",
+      "code": "B",
+      "category": "sexual_orientation",
+      "definition": "Attraction to more than one gender.",
+      "aliases": [
+        "Bi"
+      ],
+      "flag_name": "Bisexual",
+      "flag_reference": "svg/bisexual.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Pansexual",
+      "code": "Pan",
+      "category": "sexual_orientation",
+      "definition": "Attraction regardless of gender.",
+      "aliases": [
+        "PAN"
+      ],
+      "flag_name": "Pansexual",
+      "flag_reference": "svg/pansexual.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Omnisexual",
+      "code": "Omni",
+      "category": "sexual_orientation",
+      "definition": "Attraction to all genders, with gender potentially influencing attraction.",
+      "aliases": [
+        "OMNI"
+      ],
+      "flag_name": "Omnisexual",
+      "flag_reference": "svg/omnisexual.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Polysexual",
+      "code": "Poly",
+      "category": "sexual_orientation",
+      "definition": "Attraction to multiple, but not necessarily all, genders.",
+      "aliases": [
+        "POLY"
+      ],
+      "flag_name": "Polysexual",
+      "flag_reference": "svg/polysexual.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Asexual",
+      "code": "Ace",
+      "category": "sexual_orientation",
+      "definition": "Little or no sexual attraction.",
+      "aliases": [
+        "ACE"
+      ],
+      "flag_name": "Asexual",
+      "flag_reference": "svg/asexual.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Greysexual",
+      "code": "Grey",
+      "category": "sexual_orientation",
+      "definition": "Sexual attraction that is rare, limited or conditional.",
+      "aliases": [
+        "Gray",
+        "GREY",
+        "GRAY",
+        "Grey-asexual",
+        "Graysexual"
+      ],
+      "flag_name": "Greysexual (Gray-Asexual)",
+      "flag_reference": "svg/greysexual.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Demisexual",
+      "code": "Demi",
+      "category": "sexual_orientation",
+      "definition": "Sexual attraction generally develops after an emotional bond.",
+      "aliases": [
+        "DEMI",
+        "Demi-sexual"
+      ],
+      "flag_name": "Demisexual",
+      "flag_reference": "svg/demisexual.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Abrosexual",
+      "code": "Abro",
+      "category": "sexual_orientation",
+      "definition": "Sexual orientation fluctuates or changes over time.",
+      "aliases": [
+        "ABRO"
+      ],
+      "flag_name": "Abrosexual",
+      "flag_reference": "svg/abrosexual.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Straight",
+      "code": "Straight",
+      "category": "sexual_orientation",
+      "definition": "Attraction to a different gender; contextual metadata only and not an LGBTQ+ inclusion criterion by itself.",
+      "aliases": [
+        "Heterosexual"
+      ],
+      "flag_name": "Straight designs",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Heteroflexible",
+      "code": "Heteroflex",
+      "category": "sexual_orientation",
+      "definition": "Primarily heterosexual, with some flexibility in attraction.",
+      "aliases": [
+        "Heteroflexibility"
+      ],
+      "flag_name": "Heteroflexible designs",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Homoflexible",
+      "code": "Homoflex",
+      "category": "sexual_orientation",
+      "definition": "Primarily homosexual, with some flexibility in attraction.",
+      "aliases": [
+        "Homoflexibility"
+      ],
+      "flag_name": "Homoflexible designs",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Reciprosexual",
+      "code": "Recipro",
+      "category": "sexual_orientation",
+      "definition": "Sexual attraction develops after knowing another person is attracted to them.",
+      "aliases": [
+        "Reciprosexuality"
+      ],
+      "flag_name": "Reciprosexual",
+      "flag_reference": "svg/reciprosexual.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Allosexual",
+      "code": "Allo",
+      "category": "sexual_orientation",
+      "definition": "Experiences sexual attraction; not on the asexual spectrum.",
+      "aliases": [
+        "Allosexuality"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Androsexual",
+      "code": "AndroSex",
+      "category": "sexual_orientation",
+      "definition": "Attraction to men or masculinity, depending on individual usage.",
+      "aliases": [
+        "Androsexuality"
+      ],
+      "flag_name": "Androsexual designs",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Gynesexual",
+      "code": "GyneSex",
+      "category": "sexual_orientation",
+      "definition": "Attraction to women or femininity, depending on individual usage.",
+      "aliases": [
+        "Gynesexuality"
+      ],
+      "flag_name": "Gynesexual designs",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Aromantic",
+      "code": "Aro",
+      "category": "romantic_orientation",
+      "definition": "Little or no romantic attraction.",
+      "aliases": [
+        "ARO"
+      ],
+      "flag_name": "Aromantic",
+      "flag_reference": "svg/aromantic.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Greyromantic",
+      "code": "GreyRom",
+      "category": "romantic_orientation",
+      "definition": "Romantic attraction that is rare, limited or conditional.",
+      "aliases": [
+        "GrayRom",
+        "GREYROM",
+        "GRAYROM",
+        "Grey-romantic",
+        "Grayromantic"
+      ],
+      "flag_name": "Greyromantic (Gray-Aromantic)",
+      "flag_reference": "svg/greyromantic.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Demiromantic",
+      "code": "DemiRom",
+      "category": "romantic_orientation",
+      "definition": "Romantic attraction generally develops after an emotional bond.",
+      "aliases": [
+        "DEMIROM",
+        "Demi-romantic"
+      ],
+      "flag_name": "Demiromantic",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Biromantic",
+      "code": "BiRom",
+      "category": "romantic_orientation",
+      "definition": "Romantic attraction to more than one gender.",
+      "aliases": [
+        "BIROM"
+      ],
+      "flag_name": "Biromantic",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Panromantic",
+      "code": "PanRom",
+      "category": "romantic_orientation",
+      "definition": "Romantic attraction regardless of gender.",
+      "aliases": [
+        "PANROM"
+      ],
+      "flag_name": "Panromantic",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Omniromantic",
+      "code": "OmniRom",
+      "category": "romantic_orientation",
+      "definition": "Romantic attraction to all genders, with gender potentially influencing attraction.",
+      "aliases": [
+        "OMNIROM"
+      ],
+      "flag_name": "Omniromantic",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Polyromantic",
+      "code": "PolyRom",
+      "category": "romantic_orientation",
+      "definition": "Romantic attraction to multiple, but not necessarily all, genders.",
+      "aliases": [
+        "POLYROM"
+      ],
+      "flag_name": "Polyromantic",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Heteroromantic",
+      "code": "HeteroRom",
+      "category": "romantic_orientation",
+      "definition": "Romantic attraction to a different gender.",
+      "aliases": [
+        "HETEROROM"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Homoromantic",
+      "code": "HomoRom",
+      "category": "romantic_orientation",
+      "definition": "Romantic attraction to the same gender.",
+      "aliases": [
+        "HOMOROM"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Aroace",
+      "code": "AroAce",
+      "category": "broader_identity",
+      "definition": "Combined aromantic and asexual identity; describes both romantic and sexual orientation.",
+      "aliases": [
+        "Aro-ace",
+        "Aromantic asexual"
+      ],
+      "flag_name": "Aroace (Aromantic Asexual)",
+      "flag_reference": "svg/aroace.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Aroflux",
+      "code": "AroFlux",
+      "category": "romantic_orientation",
+      "definition": "Romantic attraction fluctuates along the aromantic spectrum.",
+      "aliases": [
+        "AROFLUX"
+      ],
+      "flag_name": "Aroflux",
+      "flag_reference": "svg/aroflux.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Alloromantic",
+      "code": "AlloRom",
+      "category": "romantic_orientation",
+      "definition": "Experiences romantic attraction; not on the aromantic spectrum.",
+      "aliases": [
+        "ALLOROM"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Transgender",
+      "code": "Trans",
+      "category": "gender_identity",
+      "definition": "Gender identity differs from sex assigned at birth.",
+      "aliases": [
+        "Trans",
+        "Transgender person"
+      ],
+      "flag_name": "Transgender",
+      "flag_reference": "svg/transgender.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Non-binary",
+      "code": "NB",
+      "category": "gender_identity",
+      "definition": "Gender identity is not exclusively male or female.",
+      "aliases": [
+        "Enby",
+        "Nonbinary",
+        "Non-binary"
+      ],
+      "flag_name": "Non-Binary",
+      "flag_reference": "svg/non-binary.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Genderfluid",
+      "code": "Genderfluid",
+      "category": "gender_identity",
+      "definition": "Gender identity changes or fluctuates.",
+      "aliases": [
+        "Gender fluid"
+      ],
+      "flag_name": "Genderfluid",
+      "flag_reference": "svg/genderfluid.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Genderflux",
+      "code": "Genderflux",
+      "category": "gender_identity",
+      "definition": "The intensity or strength of a person's gender identity fluctuates.",
+      "aliases": [
+        "Gender flux"
+      ],
+      "flag_name": "Genderflux",
+      "flag_reference": "svg/genderflux.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Agender",
+      "code": "Agender",
+      "category": "gender_identity",
+      "definition": "No gender identity, or an identity outside conventional gender categories.",
+      "aliases": [
+        "Agender identity"
+      ],
+      "flag_name": "Agender",
+      "flag_reference": "svg/agender.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Genderqueer",
+      "code": "GQ",
+      "category": "gender_identity",
+      "definition": "Gender identity outside or challenging conventional binary categories.",
+      "aliases": [
+        "Gender queer",
+        "GENDERQUEER"
+      ],
+      "flag_name": "Genderqueer",
+      "flag_reference": "svg/genderqueer.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Bigender",
+      "code": "Bigender",
+      "category": "gender_identity",
+      "definition": "Identifies with two genders.",
+      "aliases": [
+        "Bi-gender"
+      ],
+      "flag_name": "Bigender",
+      "flag_reference": "svg/bigender.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Pangender",
+      "code": "Pangender",
+      "category": "gender_identity",
+      "definition": "Identifies with many or all genders.",
+      "aliases": [
+        "Pan-gender"
+      ],
+      "flag_name": "Pangender",
+      "flag_reference": "svg/pangender.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Demigender",
+      "code": "Demigender",
+      "category": "gender_identity",
+      "definition": "Partially identifies with a particular gender.",
+      "aliases": [
+        "Demi-gender"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Demiboy",
+      "code": "Demiboy",
+      "category": "gender_identity",
+      "definition": "Partially identifies as a boy or man.",
+      "aliases": [
+        "Demi-boy"
+      ],
+      "flag_name": "Demiboy",
+      "flag_reference": "svg/demiboy.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Demigirl",
+      "code": "Demigirl",
+      "category": "gender_identity",
+      "definition": "Partially identifies as a girl or woman.",
+      "aliases": [
+        "Demi-girl"
+      ],
+      "flag_name": "Demigirl",
+      "flag_reference": "svg/demigirl.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Neutrois",
+      "code": "Neutrois",
+      "category": "gender_identity",
+      "definition": "Neutral, null or otherwise non-binary gender identity.",
+      "aliases": [
+        "Neutrois identity"
+      ],
+      "flag_name": "Neutrois",
+      "flag_reference": "svg/neutrois.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Androgyne",
+      "code": "Androgyne",
+      "category": "gender_identity",
+      "definition": "Gender identity combining masculine and feminine elements, or neither exclusively.",
+      "aliases": [
+        "Androgynous gender"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Transmasculine",
+      "code": "TransMasc",
+      "category": "gender_identity",
+      "definition": "Trans identity associated with masculinity.",
+      "aliases": [
+        "Trans masc",
+        "Transmasc"
+      ],
+      "flag_name": "Transmasculine",
+      "flag_reference": "svg/transmasculine.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Transfeminine",
+      "code": "TransFem",
+      "category": "gender_identity",
+      "definition": "Trans identity associated with femininity.",
+      "aliases": [
+        "Trans fem",
+        "Transfem"
+      ],
+      "flag_name": "Transfeminine",
+      "flag_reference": "svg/transfeminine.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Polygender",
+      "code": "Polygender",
+      "category": "gender_identity",
+      "definition": "Identifies with multiple genders.",
+      "aliases": [
+        "Poly-gender"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Omnigender",
+      "code": "Omnigender",
+      "category": "gender_identity",
+      "definition": "Identifies with all genders.",
+      "aliases": [
+        "Omni-gender"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Gender apathetic",
+      "code": "GenderApathetic",
+      "category": "gender_identity",
+      "definition": "Does not feel strongly attached to a particular gender identity.",
+      "aliases": [
+        "Gender apathy"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Gender non-conforming",
+      "code": "GNC",
+      "category": "gender_expression",
+      "definition": "Gender expression or presentation does not conform to conventional expectations; this does not determine identity.",
+      "aliases": [
+        "Gender-nonconforming",
+        "Gender nonconformity"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Cross-dressing",
+      "code": "CrossDress",
+      "category": "gender_expression",
+      "definition": "Wearing clothing conventionally associated with another gender; this does not by itself determine gender identity or sexual orientation.",
+      "aliases": [
+        "Crossdressing",
+        "Cross-dresser"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Gender expression",
+      "code": "GenderExpression",
+      "category": "gender_expression",
+      "definition": "How someone presents or expresses their gender; a descriptive concept rather than a specific identity.",
+      "aliases": [
+        "Gender presentation"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Intersex",
+      "code": "I",
+      "category": "sex_characteristics",
+      "definition": "Variations in sex characteristics that do not fit typical definitions of male or female bodies. This describes sex characteristics, not orientation or gender identity.",
+      "aliases": [
+        "Variations in sex characteristics"
+      ],
+      "flag_name": "Intersex",
+      "flag_reference": "svg/intersex.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Queer",
+      "code": "Q",
+      "category": "broader_identity",
+      "definition": "Broad identity used by people whose orientation or gender identity falls outside conventional categories.",
+      "aliases": [
+        "Queer identity"
+      ],
+      "flag_name": "Queer",
+      "flag_reference": "svg/queer.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Questioning",
+      "code": "Qu",
+      "category": "broader_identity",
+      "definition": "Exploring or uncertain about sexual orientation, gender identity or both; distinct from Queer.",
+      "aliases": [
+        "QU",
+        "Questioning"
+      ],
+      "flag_name": "No universally recognised dedicated flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Sapphic",
+      "code": "Sapphic",
+      "category": "broader_identity",
+      "definition": "Women, and some non-binary people, attracted to women.",
+      "aliases": [
+        "Sapphic attraction"
+      ],
+      "flag_name": "Sapphic",
+      "flag_reference": "svg/sapphic.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Achillean",
+      "code": "Achillean",
+      "category": "broader_identity",
+      "definition": "Men, and some non-binary people, attracted to men.",
+      "aliases": [
+        "Achillean attraction"
+      ],
+      "flag_name": "Achillean",
+      "flag_reference": "svg/achillean.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Two-Spirit",
+      "code": "2S",
+      "category": "broader_identity",
+      "definition": "A specific cultural identity used by some Indigenous North American people; use only in its specific cultural context.",
+      "aliases": [
+        "Two Spirit"
+      ],
+      "flag_name": "Two-Spirit",
+      "flag_reference": "svg/two-spirit.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Same-Gender Loving",
+      "code": "SGL",
+      "category": "broader_identity",
+      "definition": "Term used by some people, particularly in Black communities, to describe same-gender attraction.",
+      "aliases": [
+        "Same gender loving"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Drag",
+      "code": "Drag",
+      "category": "performance_and_culture",
+      "definition": "Drag performance, art and culture; not automatically a person's gender identity or sexual orientation.",
+      "aliases": [
+        "Drag performance"
+      ],
+      "flag_name": "Drag Pride",
+      "flag_reference": "svg/drag-pride.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Polyamorous",
+      "code": "PolyAm",
+      "category": "relationship_identity",
+      "definition": "Consensual romantic relationships involving more than two people.",
+      "aliases": [
+        "Polyam",
+        "POLYAM",
+        "Polyamory"
+      ],
+      "flag_name": "Polyamorous (Classic Pi)",
+      "flag_reference": "svg/polyamorous.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Queerplatonic relationship",
+      "code": "QPR",
+      "category": "relationship_identity",
+      "definition": "A committed queerplatonic relationship that is not necessarily romantic or sexual.",
+      "aliases": [
+        "Queerplatonic relationship"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Queerplatonic partner",
+      "code": "QPP",
+      "category": "relationship_identity",
+      "definition": "A person in a queerplatonic relationship.",
+      "aliases": [
+        "Queerplatonic partner"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Trans for Trans",
+      "code": "T4T",
+      "category": "relationship_identity",
+      "definition": "A term for trans people seeking relationships with other trans people.",
+      "aliases": [
+        "Trans-for-trans"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Bear Brotherhood",
+      "code": "Bear",
+      "category": "subculture",
+      "definition": "An LGBTQ+ community and subculture associated with bear identity, community, social connection and cultural expression.",
+      "aliases": [
+        "Bears",
+        "Bear community"
+      ],
+      "flag_name": "Bear Brotherhood",
+      "flag_reference": "svg/bear-brotherhood.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Leather",
+      "code": "Leather",
+      "category": "subculture",
+      "definition": "A distinct LGBTQ+ leather community and subculture associated with clothing, aesthetics, traditions and community; it can overlap with BDSM but is not synonymous with it.",
+      "aliases": [
+        "Leather community",
+        "Leather culture"
+      ],
+      "flag_name": "Leather, Latex & BDSM (shared asset)",
+      "flag_reference": "svg/leather-bdsm.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "BDSM",
+      "code": "BDSM",
+      "category": "subculture",
+      "definition": "An umbrella term for bondage and discipline, dominance and submission, and sadism and masochism; it can overlap with Leather but is not synonymous with it.",
+      "aliases": [
+        "Bondage and discipline",
+        "Dominance and submission",
+        "Sadism and masochism"
+      ],
+      "flag_name": "Leather, Latex & BDSM (shared asset)",
+      "flag_reference": "svg/leather-bdsm.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Latex",
+      "code": "Latex",
+      "category": "subculture",
+      "definition": "A distinct latex-related fetish, fashion and community expression; it can overlap with Leather and BDSM but is not interchangeable with either.",
+      "aliases": [
+        "Latex community",
+        "Latex culture"
+      ],
+      "flag_name": "Leather, Latex & BDSM (shared asset)",
+      "flag_reference": "svg/leather-bdsm.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "LGBTQ+",
+      "code": "LGBTQ+",
+      "category": "umbrella_classification",
+      "definition": "Umbrella term for lesbian, gay, bisexual, transgender, queer and other identities.",
+      "aliases": [
+        "LGBTQ"
+      ],
+      "flag_name": "Progress Pride",
+      "flag_reference": "svg/progress-pride.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "LGBTQIA+",
+      "code": "LGBTQIA+",
+      "category": "umbrella_classification",
+      "definition": "Expanded umbrella term explicitly including intersex and asexual identities alongside LGBTQ+ identities.",
+      "aliases": [
+        "LGBTQIA"
+      ],
+      "flag_name": "Intersex-Inclusive Progress Pride",
+      "flag_reference": "svg/progress-pride-intersex.svg"
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "GSRM",
+      "code": "GSRM",
+      "category": "umbrella_classification",
+      "definition": "Gender, Sexual and Romantic Minorities.",
+      "aliases": [
+        "Gender Sexual and Romantic Minorities"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "GSD",
+      "code": "GSD",
+      "category": "umbrella_classification",
+      "definition": "Gender and Sexual Diversity.",
+      "aliases": [
+        "Gender and Sexual Diversity"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "GSRD",
+      "code": "GSRD",
+      "category": "umbrella_classification",
+      "definition": "Gender, Sexual and Relationship Diversity.",
+      "aliases": [
+        "Gender Sexual and Relationship Diversity"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Asexual and aromantic spectrum",
+      "code": "Aspec",
+      "category": "umbrella_classification",
+      "definition": "Umbrella term for the asexual and aromantic spectrums; not a single distinct orientation.",
+      "aliases": [
+        "A-spec",
+        "A-spec spectrum"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Men Loving Men",
+      "code": "MLM",
+      "category": "descriptive_metadata",
+      "definition": "Attraction descriptor referring to men who love or are attracted to men; not a single identity category.",
+      "aliases": [
+        "MLM"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Women Loving Women",
+      "code": "WLW",
+      "category": "descriptive_metadata",
+      "definition": "Attraction descriptor referring to women who love or are attracted to women; not a single identity category.",
+      "aliases": [
+        "WLW"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Transgender and Gender Non-Conforming",
+      "code": "TGNC",
+      "category": "descriptive_metadata",
+      "definition": "Umbrella descriptor referring to transgender and gender non-conforming people.",
+      "aliases": [
+        "Transgender and gender nonconforming"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Transgender and Gender Diverse",
+      "code": "TGD",
+      "category": "descriptive_metadata",
+      "definition": "Umbrella descriptor referring to transgender and gender-diverse people.",
+      "aliases": [
+        "Trans and gender diverse"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Masculine of Centre",
+      "code": "MOC",
+      "category": "descriptive_metadata",
+      "definition": "Gender-expression descriptor used by some people whose presentation is masculine-centred.",
+      "aliases": [
+        "Masculine-of-center"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Feminine of Centre",
+      "code": "FOC",
+      "category": "descriptive_metadata",
+      "definition": "Gender-expression descriptor used by some people whose presentation is feminine-centred.",
+      "aliases": [
+        "Feminine-of-center"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Assigned Female at Birth",
+      "code": "AFAB",
+      "category": "descriptive_metadata",
+      "definition": "Descriptive term referring to sex assignment at birth; not an identity in itself.",
+      "aliases": [
+        "AFAB"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Assigned Male at Birth",
+      "code": "AMAB",
+      "category": "descriptive_metadata",
+      "definition": "Descriptive term referring to sex assignment at birth; not an identity in itself.",
+      "aliases": [
+        "AMAB"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Assigned Gender at Birth",
+      "code": "AGAB",
+      "category": "descriptive_metadata",
+      "definition": "Descriptive term referring to gender assignment at birth; not an identity in itself.",
+      "aliases": [
+        "AGAB"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Assigned Sex at Birth",
+      "code": "ASAB",
+      "category": "descriptive_metadata",
+      "definition": "Descriptive term referring to sex assignment at birth; not an identity in itself.",
+      "aliases": [
+        "ASAB"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Variations in Sex Characteristics",
+      "code": "VSC",
+      "category": "descriptive_metadata",
+      "definition": "Intersex-related descriptive term referring to variations in sex characteristics.",
+      "aliases": [
+        "VSC"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Personal Gender Pronouns",
+      "code": "PGP",
+      "category": "descriptive_metadata",
+      "definition": "Descriptive term for a person's personal gender pronouns; not an identity category.",
+      "aliases": [
+        "Pronouns",
+        "Personal pronouns"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Cisgender and heterosexual",
+      "code": "Cishet",
+      "category": "descriptive_metadata",
+      "definition": "Descriptive term for someone who is both cisgender and heterosexual; not an LGBTQ+ identity.",
+      "aliases": [
+        "Cis-het"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Queer and Trans Black, Indigenous and People of Colour",
+      "code": "QTBIPOC",
+      "category": "descriptive_metadata",
+      "definition": "Community and intersectional descriptor for queer and trans Black, Indigenous and People of Colour.",
+      "aliases": [
+        "QT-BIPOC"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Sexual Orientation and Gender Identity",
+      "code": "SOGI",
+      "category": "descriptive_metadata",
+      "definition": "Umbrella terminology referring to sexual orientation and gender identity.",
+      "aliases": [
+        "SOGI"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Sexual Orientation, Gender Identity and Expression",
+      "code": "SOGIE",
+      "category": "descriptive_metadata",
+      "definition": "Umbrella terminology referring to sexual orientation, gender identity and expression.",
+      "aliases": [
+        "SOGIE"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Sexual Orientation, Gender Identity and Expression, and Sex Characteristics",
+      "code": "SOGIESC",
+      "category": "descriptive_metadata",
+      "definition": "Umbrella terminology referring to sexual orientation, gender identity and expression, and sex characteristics.",
+      "aliases": [
+        "SOGIESC"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  },
+  {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Marginalised Orientations, Gender Alignments and Intersex",
+      "code": "MOGAI",
+      "category": "descriptive_metadata",
+      "definition": "Umbrella terminology referring to marginalised orientations, gender alignments and intersex people.",
+      "aliases": [
+        "MOGAI"
+      ],
+      "flag_name": "No single standard flag",
+      "flag_reference": ""
+    }
+  }
+]

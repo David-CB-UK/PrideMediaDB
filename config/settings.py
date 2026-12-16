@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'home',
     'films',
+    'representations',
 ]
 
 MIDDLEWARE = [
