@@ -4,7 +4,9 @@ from django.db import models
 
 class Language(models.Model):
     """Stores languages used to identify a film's original language."""
+    # Name of the language.
     name = models.CharField(max_length=100, unique=True)
+    # Short code identifier for language.
     code = models.CharField(max_length=10, unique=True)
 
     def __str__(self):
@@ -13,12 +15,16 @@ class Language(models.Model):
 
 class Film(models.Model):
     """Stores the core information for a film."""
+    # Film's display title
     title = models.CharField(max_length=255)
+    # Film's original title, if different from the display title.
     original_title = models.CharField(max_length=255, blank=True)
     release_date = models.DateField(null=True, blank=True)
+    # Duration of the film in minutes.
     runtime = models.PositiveIntegerField(null=True, blank=True)
     synopsis = models.TextField(blank=True)
     tagline = models.CharField(max_length=500, blank=True)
+    # The language in which the film was originally produced. This is a foreign key to the Language model.
     original_language = models.ForeignKey(
         Language,
         on_delete=models.PROTECT,  # Prevents deletion of a language used by existing films.
@@ -29,9 +35,10 @@ class Film(models.Model):
 
     # LGBTQ+ representations associated with this film.
     representations = models.ManyToManyField(
-        'Representation',
+        'representations.Representation',
         blank=True,
-        related_name='films'
+        related_name='films',
+        db_table='films_film_representations'
     )
 
     # Currently, real-world IDs sit between 6 and 10 characters, making 20 a safe choice for database string field.
@@ -47,51 +54,7 @@ class Film(models.Model):
         """Return the film title for readable display."""
         return self.title
 
-class Representation(models.Model):
-    """Stores LGBTQ+ identity and representation categories."""
 
-    # Approved categories used to classify representations.
-    CATEGORY_CHOICES = [
-        ('sexual_orientation', 'Sexual orientation'),
-        ('romantic_orientation', 'Romantic orientation'),
-        ('gender_identity', 'Gender identity'),
-        ('sex_characteristics', 'Sex characteristics'),
-        ('broader_identity', 'Broader identity'),
-        ('gender_expression', 'Gender expression'),
-        ('performance_and_culture', 'Performance and culture'),
-        ('relationship_identity', 'Relationship identity'),
-        ('umbrella_classification', 'Umbrella classification'),
-        ('descriptive_metadata', 'Descriptive metadata'),
-    ]
-
-    # Full display name of the representation.
-    name = models.CharField(max_length=100, unique=True)
-    # Short, unique code used to identify the representation.
-    code = models.CharField(max_length=20, unique=True)
-
-    # Main classification category for the representation.
-    category = models.CharField(
-        max_length=50,
-        choices=CATEGORY_CHOICES
-    )
-
-    # Explanation of the identity or representation category.
-    definition = models.TextField()
-    # Alternative names and search terms for the representation.
-    aliases = models.JSONField(default=list, blank=True)
-
-    # Name of the associated pride flag, where applicable.
-    flag_name = models.CharField(max_length=100, blank=True)
-    # Reference to the pride flag image, stored locally or hosted externally.
-    flag_reference = models.CharField(max_length=500, blank=True)
-
+    # TODO:
     # Additional context, terminology clarifications and classification notes.         - ADD THIS TO FILM section
     # notes = models.TextField(blank=True)
-
-    # Approved categories used to classify representations.
-
-
-
-    def __str__(self):
-        """Return the representation name for readable display."""
-        return self.name

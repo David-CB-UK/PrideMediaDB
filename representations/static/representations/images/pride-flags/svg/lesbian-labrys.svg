@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="320" viewBox="0 0 512 320">
+  <defs>
+    <clipPath id="roundedClip">
+      <rect x="0" y="0" width="512" height="320" rx="30" ry="30"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#roundedClip)">
+    <rect width="512" height="320" fill="#8E44AD"/>
+    <polygon points="138.0,44 374.0,44 256.0,278" fill="#222226"/>
+    <rect x="250.5" y="62" width="11" height="168" rx="4" fill="#F9F9FB"/>
+    <path d="M 251.0 96 C 212.0 76, 188.0 76, 178.0 90 C 186.0 112, 186.0 136, 178.0 158 C 188.0 172, 212.0 172, 251.0 152 Z" fill="#F9F9FB"/>
+    <path d="M 261.0 96 C 300.0 76, 324.0 76, 334.0 90 C 326.0 112, 326.0 136, 334.0 158 C 324.0 172, 300.0 172, 261.0 152 Z" fill="#F9F9FB"/>
+  </g>
+</svg>

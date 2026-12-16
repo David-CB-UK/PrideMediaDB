@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="320" viewBox="0 0 512 320">
+  <defs>
+    <clipPath id="roundedClip">
+      <rect x="0" y="0" width="512" height="320" rx="30" ry="30"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#roundedClip)">
+    <rect x="0" y="0.00" width="512" height="107.27" fill="#F48FB1"/>
+    <rect x="0" y="106.67" width="512" height="107.27" fill="#F9F9FB"/>
+    <rect x="0" y="213.33" width="512" height="107.27" fill="#F48FB1"/>
+    <ellipse cx="226" cy="182" rx="18" ry="9" transform="rotate(-30 226 182)" fill="#4CAF50"/>
+    <ellipse cx="286" cy="182" rx="18" ry="9" transform="rotate(30 286 182)" fill="#4CAF50"/>
+    <circle cx="256.0" cy="139.0" r="17" fill="#7C3AED"/>
+    <circle cx="276.0" cy="153.5" r="17" fill="#7C3AED"/>
+    <circle cx="268.3" cy="177.0" r="17" fill="#7C3AED"/>
+    <circle cx="243.7" cy="177.0" r="17" fill="#7C3AED"/>
+    <circle cx="236.0" cy="153.5" r="17" fill="#7C3AED"/>
+    <circle cx="256.0" cy="160.0" r="8.5" fill="#F7D417"/>
+  </g>
+</svg>

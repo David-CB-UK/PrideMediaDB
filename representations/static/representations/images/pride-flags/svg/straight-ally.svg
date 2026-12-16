@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="320" viewBox="0 0 512 320">
+  <defs>
+    <clipPath id="roundedClip">
+      <rect x="0" y="0" width="512" height="320" rx="30" ry="30"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#roundedClip)">
+    <rect x="0" y="0.00" width="512" height="53.93" fill="#222226"/>
+    <rect x="0" y="53.33" width="512" height="53.93" fill="#F9F9FB"/>
+    <rect x="0" y="106.67" width="512" height="53.93" fill="#222226"/>
+    <rect x="0" y="160.00" width="512" height="53.93" fill="#F9F9FB"/>
+    <rect x="0" y="213.33" width="512" height="53.93" fill="#222226"/>
+    <rect x="0" y="266.67" width="512" height="53.93" fill="#F9F9FB"/>
+
+      <defs>
+        <clipPath id="aClip">
+          <path d="M 256 34 L 118 286 L 182 286 L 210 228 L 302 228 L 330 286 L 394 286 Z M 256 122 L 284 180 L 228 180 Z"/>
+        </clipPath>
+      </defs>
+      <g clip-path="url(#aClip)">
+        <rect x="0" y="0.00" width="512" height="53.93" fill="#EC2027"/>
+        <rect x="0" y="53.33" width="512" height="53.93" fill="#F57C20"/>
+        <rect x="0" y="106.67" width="512" height="53.93" fill="#F7D417"/>
+        <rect x="0" y="160.00" width="512" height="53.93" fill="#5CA838"/>
+        <rect x="0" y="213.33" width="512" height="53.93" fill="#2573BA"/>
+        <rect x="0" y="266.67" width="512" height="53.93" fill="#8C258C"/>
+      </g>
+
+  </g>
+</svg>

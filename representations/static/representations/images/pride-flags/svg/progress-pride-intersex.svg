@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="320" viewBox="0 0 512 320">
+  <defs>
+    <clipPath id="roundedClip">
+      <rect x="0" y="0" width="512" height="320" rx="30" ry="30"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#roundedClip)">
+    <rect x="0" y="0.00" width="512" height="53.93" fill="#EC2027"/>
+    <rect x="0" y="53.33" width="512" height="53.93" fill="#F57C20"/>
+    <rect x="0" y="106.67" width="512" height="53.93" fill="#F7D417"/>
+    <rect x="0" y="160.00" width="512" height="53.93" fill="#5CA838"/>
+    <rect x="0" y="213.33" width="512" height="53.93" fill="#2573BA"/>
+    <rect x="0" y="266.67" width="512" height="53.93" fill="#8C258C"/>
+    <polygon points="0,0 88,0 248,160.0 88,320 0,320" fill="#222226"/>
+    <polygon points="0,0 50,0 210,160.0 50,320 0,320" fill="#764C24"/>
+    <polygon points="0,0 12,0 172,160.0 12,320 0,320" fill="#6CC4EE"/>
+    <polygon points="0,0 0,0 134,160.0 0,320 0,320" fill="#F498B0"/>
+    <polygon points="0,0 0,0 96,160.0 0,320 0,320" fill="#F9F9FB"/>
+    <polygon points="0,0 132,160.0 0,320" fill="#F5BF18"/>
+    <circle cx="48" cy="160.0" r="26" fill="none" stroke="#8C258C" stroke-width="7.5"/>
+  </g>
+</svg>

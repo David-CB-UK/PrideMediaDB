@@ -43,7 +43,9 @@
    * [Ratings, Reviews and Watchlists](#ratings-reviews-and-watchlists)
 6. [Database](#database)
    * [Database Design](#database-design)
+      * [Migration History Reset During Development](#migration-history-reset-during-development)
    * [Database Design Diagrams](#database-design-diagrams)
+   * [Populating the Representation Database](#populating-the-representation-database)
    * [Proposed Django Models](#proposed-django-models)
 7. [API Integration](#api-integration)
    * [API Research](#api-research)
@@ -609,6 +611,14 @@ Django models and migrations will be used to implement and manage the database s
 
 The Django Models section will document the database structure actually implemented. The initial diagrams are retained as evidence of the design process and should not be interpreted as a guarantee that every proposed table or relationship will be included in the finished application.
 
+### Migration History Reset During Development
+
+During the development of PrideMediaDB, I reviewed how the Django applications and models were organised. I decided that the Representation model would be better placed in its own representations application rather than within the films application. This provides a clearer separation between the film catalogue and the representation categories associated with films, and gives the project a more organised structure as it develops.
+
+As this change affected the application structure and the relationships between the models, I also needed to update the database migrations. Since the database only contained development and test data, I decided that resetting the existing migration history and creating new initial migrations would be a simpler approach than modifying the previous migrations.
+
+Before doing this, I created a backup of the database so that I could restore its previous state if necessary. I then removed the previous application migrations, generated new initial migrations to reflect the updated model structure, and successfully applied them to the development database.
+
 [Back to top](#pridemediadb)
 
 ---
@@ -634,6 +644,21 @@ The following diagrams illustrate the initial database-design process undertaken
 *Initial relational schema generated from the conceptual design, showing proposed tables, primary keys and foreign keys. The generated structure remains subject to review.*
 
 </details><br>
+
+[Back to top](#pridemediadb)
+
+---
+
+### Populating the Representation Database
+
+The Representation model required a fairly large amount of initial data, including different identities, categories, definitions, alternative names and associated pride flag references. Adding each record individually through the Django Admin interface would have been time-consuming.
+
+I therefore explored a quicker way of adding the initial data using Django fixtures and the `loaddata` management command. With guidance from ChatGPT, I identified this as a suitable approach for importing the initial dataset directly into the database using a JSON file.
+
+This also provides a practical starting point for maintaining the data. The initial records can be imported in bulk, while individual representations can still be added, edited or updated later through the Django Admin interface if the catalogue needs to expand or change.
+
+This allowed me to consider both the initial development workload and how the data could be maintained as the project develops.
+
 
 [Back to top](#pridemediadb)
 
@@ -688,18 +713,17 @@ Django migrations will be used to apply model changes to the database. The actua
 
 ### Technologies Used
 
-The following technologies, frameworks, APIs and development tools were used during the development of the PrideMediaDB site.
+The following technologies, frameworks, APIs _*(TODO:)*_ and development tools have been used during the development of PrideMediaDB. They support the development of the application, database design, version control and visual presentation of the website.
 
 | Technology | Purpose |
 |------------|---------|
-| **[HTML5](https://developer.mozilla.org/docs/Web/HTML)** | Provides the semantic structure of the application. |
-| **[CSS3](https://developer.mozilla.org/docs/Web/CSS)** | Creates the custom styling, responsive layout and animations. |
 | **[Coolors](https://coolors.co/)** | Used to document the project's colour palette during the design process. |
 | **[Git](https://git-scm.com/)** | Version control throughout development. |
 | **[GitHub](https://github.com/)** | Repository hosting and version control. |
 | **[Visual Studio Code](https://code.visualstudio.com/)** | Primary development environment. |
 | **[RealFaviconGenerator](https://realfavicongenerator.net/)** | Used to generate the favicon package and platform-specific icons from the completed project logo. |
-| **ChatGPT** | Used as an AI-assisted learning and development tool to discuss implementation approaches, **TODO:** add more as relevant |
+| **[ChatGPT](https://chatgpt.com)** | Utilized as an AI-assisted learning and development tool to discuss implementation approaches, troubleshoot issues, and generate or refine project assets and documentation. (***TODO:** Expand as additional use cases arise)* |
+| **[Google Gemini](https://gemini.google.com)** | Utilized for AI-assisted learning and development, as well as generating custom LGBTQ+ representation flag icons from tailored prompts. *(**TODO:** Expand as additional use cases arise)* |
 | **[ERD Plus](https://erdplus.com/)** | As noted in [Database Design](#database-design) section; it was used to create two initial database-design diagrams and explore the proposed entities, attributes and relationships. |
 | **[Pixelcut](https://www.pixelcut.ai/)** | Used to remove the background and create transparent edges for the logo image. |
 | **[ImgBot](https://imgbot.net/)** | Automated image optimisation to reduce image file sizes and improve website loading performance -_free for open source projects_. |
@@ -720,8 +744,8 @@ The following technologies, frameworks, APIs and development tools were used dur
 | **[PhotoRoom](https://www.photoroom.com/)** | Used to remove the background and create transparent edges for the custom card back image. |
 | **[WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/)** | Used to verify colour contrast ratios and support accessibility testing. |
 | **[Am I Responsive?](https://ui.dev/amiresponsive)** | Used to generate the responsive device mock-up image displayed within the project documentation. |
-
 -->
+
 <br>
 
 [Back to top](#pridemediadb)
@@ -730,17 +754,39 @@ The following technologies, frameworks, APIs and development tools were used dur
 
 ### Languages
 
+| Technology | Purpose                                                  |
+| ---------- | ------- |
+| **[Python](https://www.python.org/)** | Main programming language used for backend development.  |
+| **[HTML5](https://developer.mozilla.org/docs/Web/HTML)** | Provides the semantic structure of the application. |
+| **[CSS3](https://developer.mozilla.org/docs/Web/CSS)** | Creates the custom styling, responsive layout and animations. |
+| JavaScript | Provides client-side interactive functionality. |
+
+<br>
+
 [Back to top](#pridemediadb)
 
 ---
 
 ### Frameworks and Libraries
 
+| Framework  | Purpose                                                  |
+| ---------- | -------------------------------------------------------- |
+ **[Django 5.2](https://www.djangoproject.com/)** | Python web framework used to build the application.  |
+| **[Bootstrap](https://getbootstrap.com/)**  | Supports responsive layouts and interface components.    |
+
+<br>
+
 [Back to top](#pridemediadb)
 
 ---
 
 ### Database Technology
+
+| Technology | Purpose                                                  |
+| ---------- | -------------------------------------------------------- |
+| PostgreSQL | Relational database used to store application data.      |
+
+<br>
 
 [Back to top](#pridemediadb)
 
@@ -789,8 +835,9 @@ Other References and Supporting Resources Used During Development:
 
 **_Online_**
 
-- TODO: Add CI materials website
+- **TODO:** Add CI materials website
 - Django Software Foundation (2025) Django documentation, version 5.2. Available at: https://docs.djangoproject.com/en/5.2/ (Accessed: 16 December 2026).
+- MDN Web Docs (Standard for READMEs) Available at: (https://developer.mozilla.org/en-US/docs/Web/JavaScript) (Accessed: **TODO:** **December 2026).
 
 <br>
 [Back to top](#pridemediadb)
