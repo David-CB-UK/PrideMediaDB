@@ -782,6 +782,17 @@ Details of the project's testing strategy, including automated testing and TDD, 
 
 ## References
 
+Other References and Supporting Resources Used During Development:
+
+**_Books_**
+- Melé, A. (2024) Django 5 by example: Build powerful and reliable Python web applications from scratch. 5th edn. Birmingham: Packt Publishing.
+
+**_Online_**
+
+- TODO: Add CI materials website
+- Django Software Foundation (2025) Django documentation, version 5.2. Available at: https://docs.djangoproject.com/en/5.2/ (Accessed: 16 December 2026).
+
+<br>
 [Back to top](#pridemediadb)
 
 ---

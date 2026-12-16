@@ -1,18 +1,37 @@
-# macOS
-.DS_Store
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
 
 # Python virtual environments
 .venv/
 venv/
+env/
 
-# Python generated files
+# Python cache files
 __pycache__/
 *.py[cod]
+*.pyc
 *$py.class
 
-# Environment variables and secrets
-.env
-.env.*
+# macOS
+.DS_Store
+
+# IDE settings
+.idea/
+.vscode/
+
+# Test and coverage files
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Local databases
+db.sqlite3
+db.sqlite3-journal
+
+# Logs
+*.log
 
 # Django generated files
 *.sqlite3
