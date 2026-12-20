@@ -4,6 +4,8 @@ Tests for the Kometa master catalogue.
 
 These tests check that the source contains the
 structure required for the catalogue import.
+
+* Created with assistance from ChatGPT (OpenAI GPT-6).
 """
 
 from django.test import SimpleTestCase
@@ -156,3 +158,117 @@ class TestMasterCatalogueValidation(SimpleTestCase):
 
         self.assertEqual(report["valid_ids"], 1)
         self.assertEqual(report["invalid_ids"], 1)
+
+
+    def test_catalogue_report_identifies_invalid_ids_with_positions(self):
+        """Invalid IDs include their collection and original position."""
+        from catalogue_import.kometa.validator import (
+            get_catalogue_validation_report
+        )
+
+        sample_data = {
+            "collections": {
+                "LGBTQ+ Collection": {
+                    "imdb_id": [
+                        "tt1234567",
+                        "tt0054403 The Trial of Oscar Wilde (1960)",
+                    ]
+                },
+                "Boys on Film": {
+                    "imdb_id": ["invalid-id"]
+                },
+            }
+        }
+
+        report = get_catalogue_validation_report(sample_data)
+
+        self.assertEqual(len(report["invalid_entries"]), 2)
+        self.assertEqual(
+            report["invalid_entries"][0]["collection"],
+            "LGBTQ+ Collection"
+        )
+        self.assertEqual(
+            report["invalid_entries"][0]["position"], 1
+        )
+        self.assertEqual(
+            report["invalid_entries"][0]["value"],
+            "tt0054403 The Trial of Oscar Wilde (1960)"
+        )
+
+    def test_catalogue_report_identifies_missing_ids(self):
+        """Missing IDs are reported without removing their positions."""
+        from catalogue_import.kometa.validator import (
+            get_catalogue_validation_report
+        )
+
+        sample_data = {
+            "collections": {
+                "Boys on Film": {
+                    "imdb_id": ["tt1234567", None]
+                }
+            }
+        }
+
+        report = get_catalogue_validation_report(sample_data)
+
+        self.assertEqual(len(report["missing_entries"]), 1)
+        self.assertEqual(
+            report["missing_entries"][0]["position"], 1
+        )
+
+    def test_catalogue_report_does_not_flag_cross_collection_memberships(self):
+        """An ID appearing in different collections is not an error."""
+        from catalogue_import.kometa.validator import (
+            get_catalogue_validation_report
+        )
+
+        sample_data = {
+            "collections": {
+                "LGBTQ+ Collection": {
+                    "imdb_id": ["tt1234567"]
+                },
+                "Boys on Film": {
+                    "imdb_id": ["tt1234567"]
+                }
+            }
+        }
+
+        report = get_catalogue_validation_report(sample_data)
+
+        self.assertEqual(report["invalid_entries"], [])
+        self.assertEqual(report["missing_entries"], [])
+
+
+    def test_catalogue_report_identifies_repeated_memberships(self):
+        """Repeated IDs within one collection are reported."""
+        from catalogue_import.kometa.validator import (
+            get_catalogue_validation_report
+        )
+
+        sample_data = {
+            "collections": {
+                "Boys on Film": {
+                    "imdb_id": [
+                        "tt1234567",
+                        "tt7654321",
+                        "tt1234567",
+                    ]
+                }
+            }
+        }
+
+        report = get_catalogue_validation_report(sample_data)
+
+        self.assertEqual(len(report["duplicate_memberships"]), 1)
+        self.assertEqual(
+            report["duplicate_memberships"][0]["collection"],
+            "Boys on Film"
+        )
+        self.assertEqual(
+            report["duplicate_memberships"][0]["imdb_id"],
+            "tt1234567"
+        )
+        self.assertEqual(
+            report["duplicate_memberships"][0]["positions"],
+            [0, 2]
+        )

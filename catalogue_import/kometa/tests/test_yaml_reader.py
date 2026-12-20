@@ -4,14 +4,17 @@ Tests for the Kometa YAML Reader.
 
 These tests verify that YAML source files can be read safely
 and converted into Python data structures.
+
+* Created with assistance from ChatGPT (OpenAI GPT-6).
+* Reviewed and tested as part of the PrideMediaDB development process.
+
 """
 
 import tempfile
-import yaml
+from ruamel.yaml.error import YAMLError
 from pathlib import Path
 
 from django.test import SimpleTestCase
-
 from catalogue_import.kometa.yaml_reader import load_yaml
 
 
@@ -71,10 +74,10 @@ class TestLoadYaml(SimpleTestCase):
             with self.assertRaises(FileNotFoundError):
                 load_yaml(yaml_path)
 
-    
+
     def test_load_invalid_yaml(self):
         """
-        Invalid YAML should raise a yaml.YAMLError.
+        Invalid YAML should raise a YAMLError
         """
 
         # Create a temporary directory for our test file.
@@ -94,7 +97,7 @@ class TestLoadYaml(SimpleTestCase):
             )
 
             # Check that the invalid YAML raises a parsing error.
-            with self.assertRaises(yaml.YAMLError):
+            with self.assertRaises(YAMLError):
                 load_yaml(yaml_path)
 
     def test_load_empty_yaml(self):
@@ -118,7 +121,7 @@ class TestLoadYaml(SimpleTestCase):
 
     def test_load_duplicate_keys(self):
         """
-        Duplicate YAML keys should raise a yaml.YAMLError.
+        Duplicate YAML keys should raise a YAMLError.
         """
 
         # Create a temporary directory for our test file.
@@ -137,5 +140,60 @@ class TestLoadYaml(SimpleTestCase):
             )
 
             # Duplicate keys should not be silently accepted.
-            with self.assertRaises(yaml.YAMLError):
+            with self.assertRaises(YAMLError):
                 load_yaml(yaml_path)
+
+    def test_load_yaml_preserves_inline_comments(self):
+        """
+        Inline comments attached to IMDb entries should be preserved.
+        """
+
+        with tempfile.TemporaryDirectory() as temporary_directory:
+
+            yaml_path = Path(temporary_directory) / "comments.yml"
+
+            yaml_path.write_text(
+                "collections:\n"
+                "  LGBTQ+ Collection:\n"
+                "    imdb_id:\n"
+                "      - tt1725095 # Requited [Short]\n",
+                encoding="utf-8",
+            )
+
+            result = load_yaml(yaml_path)
+
+            imdb_ids = result["collections"]["LGBTQ+ Collection"]["imdb_id"]
+
+            comment = imdb_ids.ca.items[0][0].value
+
+            self.assertEqual(comment.strip(), "# Requited [Short]")
+
+
+    def test_load_yaml_supports_merge_keys(self):
+        """
+        YAML merge keys should retain inherited mapping values.
+        """
+
+        with tempfile.TemporaryDirectory() as temporary_directory:
+
+            yaml_path = Path(temporary_directory) / "merge.yml"
+
+            yaml_path.write_text(
+                "defaults: &defaults\n"
+                "  summary: Shared description\n"
+                "  category: Film\n"
+                "collections:\n"
+                "  LGBTQ Films:\n"
+                "    <<: *defaults\n"
+                "    imdb_id:\n"
+                "      - tt0112471\n",
+                encoding="utf-8",
+            )
+
+            result = load_yaml(yaml_path)
+
+            collection = result["collections"]["LGBTQ Films"]
+
+            self.assertEqual(collection["summary"], "Shared description")
+            self.assertEqual(collection["category"], "Film")
+            self.assertEqual(collection["imdb_id"], ["tt0112471"])

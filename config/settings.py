@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'home',
     'films',
     'representations',
+    'catalogue_import.apps.CatalogueImportConfig',
 ]
 
 MIDDLEWARE = [

@@ -1,5 +1,18 @@
+"""
+* Tests created with assistance from ChatGPT (OpenAI GPT-6).
+"""
 
 from django.test import SimpleTestCase
+import tempfile
+from pathlib import Path
+
+from catalogue_import.kometa.yaml_reader import load_yaml
+from catalogue_import.kometa.extractor import (
+    extract_collection_metadata,
+    extract_imdb_memberships,
+    extract_builder_references,
+    extract_film_title,
+)
 
 
 class TestCatalogueExtractor(SimpleTestCase):
@@ -35,16 +48,19 @@ class TestCatalogueExtractor(SimpleTestCase):
                 "collection": "LGBTQ+ Collection",
                 "imdb_id": "tt0112471",
                 "position": 0,
+                "annotation": None,
             },
             {
                 "collection": "LGBTQ+ Collection",
                 "imdb_id": "tt0109045",
                 "position": 1,
+                "annotation": None,
             },
             {
                 "collection": "Boys on Film",
                 "imdb_id": "tt0112471",
                 "position": 0,
+                "annotation": None,
             },
         ]
 
@@ -113,17 +129,20 @@ class TestCatalogueExtractor(SimpleTestCase):
                 {
                     "collection": "Test Collection",
                     "imdb_id": "tt0000001",
-                    "position": 0
+                    "position": 0,
+                    "annotation": None,
                 },
                 {
                     "collection": "Test Collection",
                     "imdb_id": "tt0000002",
-                    "position": 1
+                    "position": 1,
+                    "annotation": None,
                 },
                 {
                     "collection": "Test Collection",
                     "imdb_id": "tt0000003",
-                    "position": 2
+                    "position": 2,
+                    "annotation": None,
                 }
             ]
         )
@@ -174,7 +193,7 @@ class TestCatalogueExtractor(SimpleTestCase):
 
         with self.assertRaises(ValueError):
             extract_imdb_memberships(data)
-        
+
     def test_discover_collection_builder_types(self):
         """Identify all builder types used by each collection."""
 
@@ -219,59 +238,467 @@ class TestCatalogueExtractor(SimpleTestCase):
             },
         ]
 
-        self.assertEqual(result, expected)    
-def discover_collection_builders(data):
-    """
-    Identify the builder types used by each Kometa collection.
+        self.assertEqual(result, expected)
 
-    Args:
-        data: Parsed Kometa YAML data.
+    def test_extract_imdb_inline_annotation(self):
+        """
+        Extract the inline comment attached to an IMDb entry.
+        """
 
-    Returns:
-        A list of dictionaries containing collection names
-        and the builder types used by each collection.
+        with tempfile.TemporaryDirectory() as temporary_directory:
 
-    Raises:
-        ValueError: If a collection has an invalid structure.
-    """
+            yaml_path = Path(temporary_directory) / "test.yml"
 
-    # These are the collection builder types used by Kometa.
-    builder_types = {
-        "imdb_id",
-        "imdb_list",
-        "tmdb_collection",
-        "tmdb_list",
-        "tmdb_person",
-        "tvdb_list",
-        "tvdb_show",
-        "smart_filter",
-    }
-
-    # Get the collections from the parsed YAML data.
-    collections = data.get("collections", {})
-
-    # Store the discovered builders for each collection.
-    results = []
-
-    # Check each collection.
-    for collection_name, collection_data in collections.items():
-
-        # Check that each collection contains a dictionary.
-        if not isinstance(collection_data, dict):
-            raise ValueError(
-                f"Collection '{collection_name}' must be a dictionary."
+            yaml_path.write_text(
+                "collections:\n"
+                "  LGBTQ+ Collection:\n"
+                "    imdb_id:\n"
+                "      - tt0010281 # I Don't Want to Be a Man [Q]\n",
+                encoding="utf-8",
             )
 
-        # Identify builder types while preserving their source order.
-        builders = [
-            key for key in collection_data
-            if key in builder_types
-        ]
+            data = load_yaml(yaml_path)
 
-        # Add the collection and its builders to the results.
-        results.append({
-            "collection": collection_name,
-            "builders": builders,
-        })
+            result = extract_imdb_memberships(data)
 
-    return results
+            expected = [
+                {
+                    "collection": "LGBTQ+ Collection",
+                    "imdb_id": "tt0010281",
+                    "position": 0,
+                    "annotation": "# I Don't Want to Be a Man [Q]",
+                }
+            ]
+
+            self.assertEqual(result, expected)
+
+    def test_extract_imdb_without_annotation(self):
+        """IMDb entries without comments return None for annotation."""
+
+        yaml_content = (
+            "collections:\n"
+            "  Test Collection:\n"
+            "    imdb_id:\n"
+            "      - tt0000001\n"
+        )
+
+        with tempfile.NamedTemporaryFile(
+            mode="w", suffix=".yml", encoding="utf-8"
+        ) as yaml_file:
+            yaml_file.write(yaml_content)
+            yaml_file.flush()
+
+            data = load_yaml(yaml_file.name)
+
+        result = extract_imdb_memberships(data)
+
+        self.assertEqual(
+            result,
+            [
+                {
+                    "collection": "Test Collection",
+                    "imdb_id": "tt0000001",
+                    "position": 0,
+                    "annotation": None,
+                }
+            ],
+        )
+
+    def test_repeated_imdb_ids_preserve_separate_annotations(self):
+        """Repeated IMDb IDs retain their individual annotations."""
+
+        yaml_content = (
+            "collections:\n"
+            "  First Collection:\n"
+            "    imdb_id:\n"
+            "      - tt0000001  # First annotation\n"
+            "  Second Collection:\n"
+            "    imdb_id:\n"
+            "      - tt0000001  # Second annotation\n"
+        )
+
+        with tempfile.NamedTemporaryFile(
+            mode="w", suffix=".yml", encoding="utf-8"
+        ) as yaml_file:
+            yaml_file.write(yaml_content)
+            yaml_file.flush()
+
+            data = load_yaml(yaml_file.name)
+
+        result = extract_imdb_memberships(data)
+
+        self.assertEqual(
+            result,
+            [
+                {
+                    "collection": "First Collection",
+                    "imdb_id": "tt0000001",
+                    "position": 0,
+                    "annotation": "# First annotation",
+                },
+                {
+                    "collection": "Second Collection",
+                    "imdb_id": "tt0000001",
+                    "position": 0,
+                    "annotation": "# Second annotation",
+                },
+            ],
+        )
+
+    def test_empty_imdb_ids_are_preserved_without_renumbering(self):
+        """Empty IMDb entries are preserved with their original positions."""
+
+        yaml_content = (
+            "collections:\n"
+            "  Test Collection:\n"
+            "    imdb_id:\n"
+            "      - tt0000001\n"
+            "      - \n"
+            "      - tt0000002\n"
+        )
+
+        with tempfile.NamedTemporaryFile(
+            mode="w", suffix=".yml", encoding="utf-8"
+        ) as yaml_file:
+            yaml_file.write(yaml_content)
+            yaml_file.flush()
+
+            data = load_yaml(yaml_file.name)
+
+        result = extract_imdb_memberships(data)
+
+        self.assertEqual(
+            result,
+            [
+                {
+                    "collection": "Test Collection",
+                    "imdb_id": "tt0000001",
+                    "position": 0,
+                    "annotation": None,
+                },
+                {
+                    "collection": "Test Collection",
+                    "imdb_id": None,
+                    "position": 1,
+                    "annotation": None,
+                },
+                {
+                    "collection": "Test Collection",
+                    "imdb_id": "tt0000002",
+                    "position": 2,
+                    "annotation": None,
+                },
+            ],
+        )
+
+    def test_extract_collection_metadata(self):
+        data = {
+            "collections": {
+                "Boys On Film 1. Hard Love": {
+                    "imdb_id": ["tt1073162"],
+                    "url_poster": "https://www.themoviedb.org/t/p/w1280/example.jpg",
+                    "sort_title": "!BoF01",
+                    "item_genre": ["LGBTQ+"],
+                    "item_label": [
+                        "Boys on Film",
+                        "Boys on Film 1",
+                        "LGBTQ+",
+                        "LGBT",
+                        "Short",
+                    ],
+                    "summary": "Test collection summary",
+                }
+            }
+        }
+
+        result = extract_collection_metadata(data)
+
+        self.assertEqual(len(result), 1)
+        self.assertEqual(
+            result[0]["collection"],
+            "Boys On Film 1. Hard Love",
+        )
+        self.assertEqual(
+            result[0]["configuration"]["url_poster"],
+            "https://www.themoviedb.org/t/p/w1280/example.jpg",
+        )
+        self.assertEqual(
+            result[0]["configuration"]["item_label"],
+            ["Boys on Film", "Boys on Film 1", "LGBTQ+", "LGBT", "Short"],
+        )
+
+    def test_extract_collection_metadata_preserves_unknown_settings(self):
+        data = {
+            "collections": {
+                "Test Collection": {
+                    "imdb_id": ["tt0010281"],
+                    "custom_setting": "preserve me",
+                }
+            }
+        }
+
+        result = extract_collection_metadata(data)
+
+        self.assertEqual(
+            result[0]["configuration"]["custom_setting"],
+            "preserve me",
+        )
+
+    def test_extract_collection_metadata_preserves_multiple_builders(self):
+        data = {
+            "collections": {
+                "Test Collection": {
+                    "imdb_id": ["tt0010281"],
+                    "tmdb_collection": 12345,
+                    "item_label": ["LGBTQ+"],
+                }
+            }
+        }
+
+        result = extract_collection_metadata(data)
+
+        self.assertEqual(
+            result[0]["builders"],
+            ["imdb_id", "tmdb_collection"],
+        )
+        self.assertEqual(
+            result[0]["configuration"]["item_label"],
+            ["LGBTQ+"],
+        )
+
+        # Preserve the original values for every builder type.
+        self.assertEqual(
+            result[0]["builder_definitions"],
+            {
+                "imdb_id": ["tt0010281"],
+                "tmdb_collection": 12345,
+            },
+        )
+
+
+    def test_extract_collection_metadata_without_imdb_builder(self):
+        data = {
+            "collections": {
+                "TMDb Collection": {
+                    "tmdb_collection": 12345,
+                    "url_poster": "https://example.com/poster.jpg",
+                    "summary": "A TMDb collection",
+                }
+            }
+        }
+
+        result = extract_collection_metadata(data)
+
+        self.assertEqual(
+            result[0]["builders"],
+            ["tmdb_collection"],
+        )
+        self.assertEqual(
+            result[0]["configuration"]["summary"],
+            "A TMDb collection",
+        )
+
+    def test_extracts_entries_without_imdb_ids(self):
+        """Entries without IMDb IDs remain in the extracted memberships."""
+
+        from ruamel.yaml import YAML
+        from catalogue_import.kometa.extractor import (
+            extract_imdb_memberships
+        )
+
+        yaml = YAML(typ="rt")
+
+        sample_yaml = """
+        collections:
+            Test Collection:
+                imdb_id:
+                - tt0000001 # First film (2020)
+                - # Second film (2021)
+                - tt0000003 # Third film (2022)
+        """
+
+        data = yaml.load(sample_yaml)
+        imdb_ids = data["collections"]["Test Collection"]["imdb_id"]
+        # print("PARSED ENTRIES:", list(enumerate(imdb_ids)))
+        result = extract_imdb_memberships(data)
+
+        self.assertEqual(len(result), 3)
+        self.assertEqual(result[1]["imdb_id"], None)
+        self.assertEqual(result[1]["position"], 1)
+
+    def test_extract_release_year_from_annotation(self):
+        from catalogue_import.kometa.extractor import (
+            extract_release_year
+        )
+
+        annotation = "# Portrait of a Lady on Fire (2019)"
+
+        result = extract_release_year(annotation)
+
+        self.assertEqual(result, 2019)
+
+    def test_extract_release_year_from_short_film_annotation(self):
+        from catalogue_import.kometa.extractor import (
+            extract_release_year
+        )
+
+        annotation = "# Example Short Film (2020) [Short]"
+
+        result = extract_release_year(annotation)
+
+        self.assertEqual(result, 2020)
+
+    def test_extract_release_year_returns_none_without_year(self):
+        from catalogue_import.kometa.extractor import (
+            extract_release_year
+        )
+
+        annotation = "# Example Film [Short]"
+
+        result = extract_release_year(annotation)
+
+        self.assertEqual(result, None)
+
+    def test_extract_film_title_from_annotation(self):
+        from catalogue_import.kometa.extractor import (
+            extract_film_title
+        )
+
+        annotation = "# Portrait of a Lady on Fire (2019)"
+
+        result = extract_film_title(annotation)
+
+        self.assertEqual(result, "Portrait of a Lady on Fire")
+
+    def test_extract_film_title_from_short_annotation(self):
+        from catalogue_import.kometa.extractor import (
+            extract_film_title
+        )
+
+        annotation = "# Example Short Film (2020) [Short]"
+
+        result = extract_film_title(annotation)
+
+        self.assertEqual(result, "Example Short Film")
+
+    def test_extract_release_year_returns_none_without_year(self):
+        from catalogue_import.kometa.extractor import (
+            extract_release_year
+        )
+
+        annotation = "# Example Film [Short]"
+
+        result = extract_release_year(annotation)
+
+        self.assertEqual(result, None)
+
+class BuilderReferenceExtractionTest(SimpleTestCase):
+    """Tests extraction of non-IMDb Kometa builder references."""
+
+    def test_extracts_builder_references_and_preserves_values(self):
+        """Builder references retain their original identifiers and collections."""
+
+        data = {
+            "collections": {
+                "IMDb Lists": {
+                    "imdb_list": [
+                        "ls507989915",
+                        "ls4108590789",
+                    ],
+                },
+                "TMDb Collection": {
+                    "tmdb_collection": 545187,
+                },
+                "TVDb List": {
+                    "tvdb_list": "https://thetvdb.com/series/heartstopper",
+                },
+                "TVDb Show": {
+                    "tvdb_show": "395494,",
+                },
+                "Repeated TMDb ID": {
+                    "tmdb_collection": 545187,
+                },
+                "Dynamic Shorts": {
+                    "smart_filter": {
+                        "all": {
+                            "label": "LGBTQ+",
+                            "duration.gte": 10,
+                        },
+                    },
+                },
+            },
+        }
+
+        references = extract_builder_references(data)
+
+        self.assertEqual(len(references), 6)
+
+        self.assertEqual(
+            references[0],
+            {
+                "collection": "IMDb Lists",
+                "identifier_type": "imdb_list",
+                "identifier_value": "ls507989915",
+                "position": 0,
+            },
+        )
+
+        self.assertEqual(references[1]["identifier_value"], "ls4108590789")
+        self.assertEqual(references[2]["identifier_value"], "545187")
+        self.assertEqual(
+            references[3]["identifier_value"],
+            "https://thetvdb.com/series/heartstopper",
+        )
+        self.assertEqual(references[4]["identifier_value"], "395494,")
+        self.assertEqual(references[5]["identifier_value"], "545187")
+
+        # The repeated identifier remains a separate collection appearance.
+        self.assertEqual(references[2]["collection"], "TMDb Collection")
+        self.assertEqual(references[5]["collection"], "Repeated TMDb ID")
+
+        # Dynamic smart filters are configuration, not individual references.
+        self.assertNotIn(
+            "Dynamic Shorts",
+            [reference["collection"] for reference in references],
+        )
+
+class FilmTitleExtractionTest(SimpleTestCase):
+    """Tests extraction of film titles from Kometa annotations."""
+
+    def test_extracts_title_with_year(self):
+        self.assertEqual(
+            extract_film_title("# Ben-Hur (1959) ** homosexual subtext"),
+            "Ben-Hur",
+        )
+
+    def test_extracts_title_without_year_and_description(self):
+        self.assertEqual(
+            extract_film_title(
+                "# A Streetcar Named Desire ** significant LGBT themes"
+            ),
+            "A Streetcar Named Desire",
+        )
+
+    def test_removes_leading_annotation_markers(self):
+        self.assertEqual(
+            extract_film_title("# ** Spartacus Restored Edition (1960)"),
+            "Spartacus Restored Edition",
+        )
+
+    def test_preserves_asterisks_inside_film_title(self):
+        self.assertEqual(
+            extract_film_title("# Totally F***ed Up (1993)"),
+            "Totally F***ed Up",
+        )
+
+    def test_preserves_original_title_annotation_separately(self):
+        self.assertEqual(
+            extract_film_title("# Dear Tenant (2020) {original_title-Qin ai de fang ke}"),
+            "Dear Tenant",
+        )
+
+    def test_removes_list_checked_annotation(self):
+        self.assertEqual(
+            extract_film_title("# Blood Out of a Stone (2018) *** List Checked ***"),
+            "Blood Out of a Stone",
+        )

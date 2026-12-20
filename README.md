@@ -727,6 +727,8 @@ The following technologies, frameworks, APIs _*(TODO:)*_ and development tools h
 | **[ERD Plus](https://erdplus.com/)** | As noted in [Database Design](#database-design) section; it was used to create two initial database-design diagrams and explore the proposed entities, attributes and relationships. |
 | **[Pixelcut](https://www.pixelcut.ai/)** | Used to remove the background and create transparent edges for the logo image. |
 | **[ImgBot](https://imgbot.net/)** | Automated image optimisation to reduce image file sizes and improve website loading performance -_free for open source projects_. |
+| ~~**[PyYAML](https://pyyaml.org)**~~ | Initially used by the Kometa importer to parse and process my personal [Kometa](https://kometa.wiki/en/latest/) YAML configuration and metadata files. It was subsequently replaced by ruamel.yaml because its standard loading process does not preserve inline comments, which are needed to extract film-level annotations from the source catalogue. |
+| **[ruamel.yaml](https://pypi.org/project/ruamel.yaml/0.19.1/)**| Used to read YAML files while preserving inline comments, formatting and key ordering. It supports extracting film-level annotations from the [Kometa](https://kometa.wiki/en/latest/) catalogue, which PyYAML's standard loading process discards. |
 
 
 <!-- **TODO:**
@@ -784,7 +786,7 @@ The following technologies, frameworks, APIs _*(TODO:)*_ and development tools h
 
 | Technology | Purpose                                                  |
 | ---------- | -------------------------------------------------------- |
-| PostgreSQL | Relational database used to store application data.      |
+| **PostgreSQL** | Relational database used to store application data.      |
 
 <br>
 
@@ -837,6 +839,9 @@ Other References and Supporting Resources Used During Development:
 
 - **TODO:** Add CI materials website
 - Django Software Foundation (2025) Django documentation, version 5.2. Available at: https://docs.djangoproject.com/en/5.2/ (Accessed: 16 December 2026).
+- Django Software Foundation (n.d.) Database transactions. Django documentation. Available at: https://docs.djangoproject.com/en/5.2/topics/db/transactions/ (Accessed: 17 December 2026).
+- Django Software Foundation (n.d.) Database exceptions. Django documentation. Available at: https://docs.djangoproject.com/en/5.2/ref/exceptions/ (Accessed: 17 December 2026).
+- Python Software Foundation (n.d.) unittest — Unit testing framework. Python documentation. Available at: https://docs.python.org/3/library/unittest.html (Accessed: 17 December 2026).
 - MDN Web Docs (Standard for READMEs) Available at: (https://developer.mozilla.org/en-US/docs/Web/JavaScript) (Accessed: **TODO:** **December 2026).
 
 <br>
