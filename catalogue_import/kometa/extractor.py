@@ -220,6 +220,193 @@ def extract_collection_metadata(data):
 
         return metadata
 
+def extract_annotation_metadata(annotation):
+    """
+    Extract key-value metadata from curly-brace Kometa annotations.
+
+    Args:
+        annotation: Original Kometa annotation text.
+
+    Returns:
+        A dictionary containing the metadata keys and values.
+    """
+
+    if not annotation:
+        return {}
+
+    metadata = {}
+
+    # Find metadata entries in curly braces.
+    matches = re.findall(r"\{([^{}]+)\}", annotation)
+
+    for match in matches:
+        if "-" not in match:
+            continue
+        # The split("-", 1) is important: it splits only at the first hyphen,
+        # preserving any further hyphens in the metadata value.
+        key, value = match.split("-", 1)
+
+        metadata[key.strip().lower()] = value.strip()
+
+    return metadata
+
+def extract_original_title(annotation):
+    """Extract the original film title from a Kometa annotation."""
+
+    metadata = extract_annotation_metadata(annotation)
+    return metadata.get("original_title")
+
+def extract_original_language(annotation):
+    """Extract the original language from a Kometa annotation."""
+
+    metadata = extract_annotation_metadata(annotation)
+
+    return metadata.get("language")
+
+def extract_runtime(annotation):
+    """Extract the film runtime in minutes from a Kometa annotation."""
+
+    metadata = extract_annotation_metadata(annotation)
+    runtime = metadata.get("runtime")
+
+    if runtime:
+        match = re.search(r"\d+", runtime)
+
+        if match:
+            return int(match.group())
+
+    # Support the legacy format, such as (UK, 12 mins).
+    if annotation:
+        match = re.search(
+            r"\([^,()]+,\s*(\d+)\s*mins?\)",
+            annotation,
+            flags=re.IGNORECASE,
+        )
+
+        if match:
+            return int(match.group(1))
+
+    return None
+
+
+def extract_countries(annotation):
+    """Extract production countries from a Kometa annotation."""
+
+    metadata = extract_annotation_metadata(annotation)
+    country = metadata.get("country")
+
+    # Support the legacy format, such as (UK, 12 mins).
+    if not country and annotation:
+        match = re.search(
+            r"\(([^,()]+),\s*\d+\s*mins?\)",
+            annotation,
+            flags=re.IGNORECASE,
+        )
+
+        if match:
+            country = match.group(1).strip()
+
+    if not country:
+        return []
+
+    return [
+        value.strip()
+        for value in country.split(",")
+        if value.strip()
+    ]
+
+def extract_director(annotation):
+    """Extract the director from a Kometa annotation."""
+
+    metadata = extract_annotation_metadata(annotation)
+    director = metadata.get("director")
+
+    if director:
+        return director
+
+    # Support legacy annotations such as Dir. Oliver Mason.
+    if annotation:
+        match = re.search(
+            r"\bDir\.\s*(.+?)(?=\s+\[[^\]]*\]|\s+\{[^}]*\}|$)",
+            annotation,
+            flags=re.IGNORECASE,
+        )
+
+        if match:
+            return match.group(1).strip()
+
+    return None
+
+def extract_film_metadata(annotation):
+    """
+    Extract all supported film metadata from one Kometa annotation.
+
+    Args:
+        annotation: Original Kometa annotation text.
+
+    Returns:
+        A dictionary containing the extracted film metadata.
+    """
+
+    return {
+        "title": extract_film_title(annotation),
+        "release_year": extract_release_year(annotation),
+        "original_title": extract_original_title(annotation),
+        "original_language": extract_original_language(annotation),
+        "runtime": extract_runtime(annotation),
+        "countries": extract_countries(annotation),
+        "director": extract_director(annotation),
+        "film_format": extract_film_format(annotation),
+        "representation_codes": extract_representation_codes(annotation),
+    }
+
+def extract_film_format(annotation):
+    """Extract the film format from a Kometa annotation."""
+
+    if not annotation:
+        return None
+
+    match = re.search(r"\[Short\]", annotation, flags=re.IGNORECASE)
+
+    if match:
+        return "Short"
+
+    return None
+
+def extract_representation_codes(annotation):
+    """Extract representation codes from square-bracket annotations."""
+
+    if not annotation:
+        return []
+
+    # These annotations describe formats or other metadata, not identities.
+    excluded_values = {
+        "short",
+        "documentary",
+        "christmas",
+        "swedish",
+    }
+
+    # Find square-bracket values and split combined representation codes.
+    matches = re.findall(r"\[([^\[\]]+)\]", annotation)
+
+    codes = []
+
+    for match in matches:
+        value = match.strip()
+
+        if value.casefold() in excluded_values:
+            continue
+
+        # Ignore descriptive annotations such as review notes.
+        if not re.fullmatch(r"[A-Za-z0-9]+(?:/[A-Za-z0-9]+)*", value):
+            continue
+
+        # Split combined codes such as T/NB and G/Q.
+        codes.extend(value.split("/"))
+
+    return codes
+
 def extract_release_year(annotation):
     """Extract a four-digit release year from a Kometa annotation."""
 
@@ -227,7 +414,7 @@ def extract_release_year(annotation):
         return None
 
     # Find a four-digit year enclosed in parentheses.
-    match = re.search(r"\((\d{4})\)", annotation)
+    match = re.search(r"\((\d{4})(?:\s+\[Short\])?\)", annotation, flags=re.IGNORECASE)
 
     if match:
         return int(match.group(1))
@@ -247,8 +434,39 @@ def extract_film_title(annotation):
     # occurring inside a legitimate film title.
     annotation = re.sub(r"^\*+\s*", "", annotation)
 
-    # Find the position of a four-digit year in parentheses.
+    # Remove curly-brace metadata, such as original title and director.
+    annotation = re.sub(r"\s*\{[^}]*\}", "", annotation)
+
+    # Remove legacy director annotations, such as Dir. Oliver Mason.
+    annotation = re.sub(
+        r"\s+Dir\.\s*.+$",
+        "",
+        annotation,
+        flags=re.IGNORECASE,
+    )
+
+    # Remove legacy country and runtime annotations, such as (UK, 12 mins).
+    annotation = re.sub(
+        r"\s+\([^(),]+,\s*\d+\s*mins?\)\s*$",
+        "",
+        annotation,
+        flags=re.IGNORECASE,
+    )
+
+    # Remove recognised format annotations.
+    annotation = re.sub(r"\s*\[Short\]", "", annotation, flags=re.IGNORECASE)
+
+    # Remove square-bracket annotations from the film title.
+    annotation = re.sub(r"\s*\[[^\[\]]+\]", "", annotation)
+
+    # Remove an empty year placeholder.
+    annotation = re.sub(r"\s*\(\s*\)", "", annotation)
+
+    # Find the position of a four-digit year after removing metadata.
     match = re.search(r"\s*\(\d{4}\)", annotation)
+
+    # Remove trailing annotation markers.
+    annotation = re.sub(r"\*+\s*$", "", annotation).strip()
 
     if match:
         title = annotation[:match.start()].strip()

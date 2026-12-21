@@ -12,6 +12,11 @@ from catalogue_import.kometa.extractor import (
     extract_collection_metadata,
     extract_release_year,
     extract_film_title,
+    extract_runtime,
+    extract_original_title,
+    extract_original_language,
+    extract_countries,
+    extract_representation_codes,
 )
 from catalogue_import.kometa.validator import validate_master_catalogue
 from django.db import transaction
@@ -21,8 +26,32 @@ from catalogue_import.models import (
     ImportRun,
     SourceAppearance,
 )
-from films.models import Collection, CollectionMembership, Film
+from films.models import Country, Collection, CollectionMembership, Film, Language
 from django.utils import timezone
+from representations.models import Representation
+
+COUNTRY_MAPPINGS = {
+    "UK": ("UK", "United Kingdom"),
+    "FR": ("FR", "France"),
+    "DE": ("DE", "Germany"),
+    "SE": ("SE", "Sweden"),
+    "AUSTRALIA": ("AU", "Australia"),
+    "BELGIUM": ("BE", "Belgium"),
+    "BRAZIL": ("BR", "Brazil"),
+    "MEXICO": ("MX", "Mexico"),
+    "USA": ("US", "United States"),
+}
+
+LANGUAGE_MAPPINGS = {
+    "Danish": "da",
+    "French": "fr",
+    "German": "de",
+    "Hindi": "hi",
+    "Portuguese": "pt",
+    "Spanish": "es",
+    "Thai": "th",
+}
+
 
 def prepare_kometa_import(file_path):
     """Read, validate and prepare a Kometa catalogue for import."""
@@ -45,7 +74,6 @@ def prepare_kometa_import(file_path):
         "collection_metadata": collection_metadata,
         "builder_references": builder_references,
     }
-
 
 @transaction.atomic
 def import_prepared_kometa_catalogue(prepared_data):
@@ -109,7 +137,79 @@ def import_prepared_kometa_catalogue(prepared_data):
                     release_year=extract_release_year(annotation),
                     imdb_id=imdb_id,
                     needs_enrichment=True,
+                    runtime=extract_runtime(annotation),
+                    original_title=extract_original_title(annotation) or "",
                 )
+
+            else:
+                # Get the most recent completed Kometa appearance
+                # for this Film in the current collection.
+                previous_appearance = SourceAppearance.objects.filter(
+                    film=film,
+                    source_collection=membership["collection"],
+                    identifier_type="imdb",
+                    identifier_value=imdb_id,
+                    import_run__status="completed",
+                ).order_by(
+                    "-import_run__started_at",
+                    "-pk",
+                ).first()
+
+                # Extract the title supplied by the current YAML annotation.
+                kometa_title = extract_film_title(annotation)
+
+                # Update the title only when it still matches the
+                # previous Kometa title. This helps protect manually
+                # curated Film titles from being overwritten.
+                if (
+                    previous_appearance
+                    and film.title == previous_appearance.title
+                    and kometa_title
+                    and film.title != kometa_title
+                ):
+                    film.title = kometa_title
+
+                # Fill a missing release year without overwriting
+                # an existing release year.
+                if film.release_year is None:
+                    film.release_year = extract_release_year(annotation)
+
+                # Save only the fields that have actually changed.
+                film.save(update_fields=["title", "release_year"])
+
+                # Save only the fields that have actually changed.
+                film.save(update_fields=["title", "release_year"])
+
+            # Import the original language when one is supplied.
+            # Never overwrite an existing manually curated language.
+            if film.original_language is None:
+                language_name = extract_original_language(annotation)
+
+                language_code = LANGUAGE_MAPPINGS.get(language_name)
+
+                if language_code:
+                    language, created = Language.objects.get_or_create(
+                        code=language_code,
+                        defaults={"name": language_name},
+                    )
+
+                    film.original_language = language
+                    film.save(update_fields=["original_language"])
+
+            # Import country relationships.
+            for country_code in extract_countries(annotation):
+                country_code = country_code.upper()
+                country_code, country_name = COUNTRY_MAPPINGS.get(
+                    country_code,
+                    (country_code, country_code),
+)
+
+                country, created = Country.objects.get_or_create(
+                    code=country_code,
+                    defaults={"name": country_name}
+                )
+
+                film.countries.add(country)
 
             if film is not None:
               collection = Collection.objects.get(
@@ -136,6 +236,15 @@ def import_prepared_kometa_catalogue(prepared_data):
                   existing_membership.removed_from_kometa_at = None
                   existing_membership.save()
 
+            for representation_code in dict.fromkeys(
+                extract_representation_codes(annotation)
+            ):
+                representation = Representation.objects.filter(
+                    code=representation_code
+                ).first()
+
+                if representation:
+                    film.representations.add(representation)
 
         SourceAppearance.objects.create(
             import_run=import_run,

@@ -1,6 +1,6 @@
 
 from django.test import TestCase
-from films.models import Film, Language, Collection, CollectionMembership
+from films.models import Film, Language, Country, Collection, CollectionMembership
 from representations.models import Representation
 from django.db.models import ProtectedError
 from django.db import IntegrityError, transaction
@@ -38,6 +38,33 @@ class LanguageModelTest(TestCase):
         with self.assertRaises(IntegrityError):
             with transaction.atomic():
                 Language.objects.create(name="British English", code="en")
+
+
+class CountryModelTest(TestCase):
+
+    def test_country_creation(self):
+        country = Country.objects.create(
+            name="United Kingdom",
+            code="UK"
+        )
+
+        self.assertEqual(country.name, "United Kingdom")
+        self.assertEqual(country.code, "UK")
+
+    def test_country_name_must_be_unique(self):
+        Country.objects.create(name="United Kingdom", code="UK")
+
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                Country.objects.create(name="United Kingdom", code="UK-GB")
+
+    def test_country_code_must_be_unique(self):
+        Country.objects.create(name="United Kingdom", code="UK")
+
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                Country.objects.create(name="Another Country", code="UK")
+
 
 class FilmModelTest(TestCase):
 
@@ -108,6 +135,40 @@ class FilmModelTest(TestCase):
 
         with self.assertRaises(ProtectedError):
             language.delete()
+
+    def test_film_can_have_multiple_countries(self):
+        film = Film.objects.create(title="Test Film")
+
+        uk = Country.objects.create(name="United Kingdom", code="UK")
+        france = Country.objects.create(name="France", code="FR")
+
+        film.countries.add(uk, france)
+
+        self.assertEqual(film.countries.count(), 2)
+        self.assertIn(uk, film.countries.all())
+        self.assertIn(france, film.countries.all())
+
+    def test_country_can_be_associated_with_multiple_films(self):
+        country = Country.objects.create(
+            name="United Kingdom",
+            code="UK"
+        )
+
+        film_one = Film.objects.create(title="Film One")
+        film_two = Film.objects.create(title="Film Two")
+
+        film_one.countries.add(country)
+        film_two.countries.add(country)
+
+        self.assertEqual(
+            Film.objects.filter(countries=country).count(),
+            2
+        )
+
+    def test_film_can_exist_without_countries(self):
+        film = Film.objects.create(title="Unknown Country Film")
+
+        self.assertEqual(film.countries.count(), 0)
 
     def test_imdb_id_must_be_unique(self):
         Film.objects.create(title="Film One", imdb_id="tt1234567")
@@ -189,6 +250,7 @@ class FilmModelTest(TestCase):
 
         self.assertTrue(film.needs_enrichment)
 
+
 class CollectionModelTest(TestCase):
 
     def test_collection_creation(self):
@@ -255,6 +317,7 @@ class CollectionModelTest(TestCase):
         )
 
         self.assertEqual(collection.kometa_metadata, metadata)
+
 
 class CollectionMembershipModelTest(TestCase):
 
@@ -360,7 +423,6 @@ class CollectionMembershipModelTest(TestCase):
         )
 
         self.assertTrue(membership.kometa_managed)
-
 
     def test_membership_defaults_to_not_kometa_managed(self):
         collection = Collection.objects.create(name="Manual Collection")

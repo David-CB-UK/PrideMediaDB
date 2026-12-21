@@ -1378,5 +1378,21 @@
       "flag_name": "No single standard flag",
       "flag_reference": ""
     }
+  },
+    {
+    "model": "representations.representation",
+    "pk": null,
+    "fields": {
+      "name": "Queer Coded",
+      "code": "QueerCoded",
+      "category": "narrative_representation",
+      "definition": "A character, relationship, theme or work conveys queer meaning through subtext, symbolism or narrative conventions without explicitly establishing an LGBTQ+ identity.",
+      "aliases": [
+        "Queer Coding",
+        "Queer Subtext"
+      ],
+      "flag_name": "",
+      "flag_reference": ""
+    }
   }
 ]
