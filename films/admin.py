@@ -1,10 +1,34 @@
 from django.contrib import admin
-from .models import Language, Country, Film, CollectionMembership
+from .models import Language, Country, Film, Collection, CollectionMembership
 
 # Register Language and Country so they can be managed independently
 # through the Django administration site.
 admin.site.register(Language)
 admin.site.register(Country)
+
+
+class CollectionFilter(admin.SimpleListFilter):
+    """Filter Films by their Kometa collection memberships."""
+
+    title = "collection"
+    parameter_name = "collection"
+
+    def lookups(self, request, model_admin):
+        """Provide available collections, excluding the master collection."""
+
+        return Collection.objects.exclude(
+            name="LGBTQ+ Collection"
+        ).order_by("name").values_list("pk", "name")
+
+    def queryset(self, request, queryset):
+        """Return Films belonging to the selected collection."""
+
+        if self.value():
+            return queryset.filter(
+                collection_memberships__collection__pk=self.value()
+            ).distinct()
+
+        return queryset
 
 
 # Customise the Film administration interface.
@@ -25,6 +49,7 @@ class FilmAdmin(admin.ModelAdmin):
     # representation categories and enrichment status.
     list_filter = (
         "representations",
+        CollectionFilter,
         "needs_enrichment",
         "release_year",
         "countries",
