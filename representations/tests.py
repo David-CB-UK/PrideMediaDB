@@ -43,7 +43,7 @@ class RepresentationModelTest(TestCase):
 
     def test_representation_category_choices(self):
         choices = Representation.CATEGORY_CHOICES
-        self.assertEqual(len(choices), 11)
+        self.assertEqual(len(choices), 12)
         self.assertIn(("sexual_orientation", "Sexual orientation"), choices)
         self.assertIn(("gender_identity", "Gender identity"), choices)
         self.assertIn(("romantic_orientation", "Romantic orientation"), choices)
@@ -55,6 +55,7 @@ class RepresentationModelTest(TestCase):
         self.assertIn(("relationship_identity", "Relationship identity"), choices)
         self.assertIn(("umbrella_classification", "Umbrella classification"), choices)
         self.assertIn(("descriptive_metadata", "Descriptive metadata"), choices)
+        self.assertIn(("narrative_representation", "Narrative representation"),choices)
 
     def test_representation_can_be_found_by_code_alias_or_name(self):
         representation = Representation.objects.create(

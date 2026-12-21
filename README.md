@@ -653,11 +653,49 @@ The following diagrams illustrate the initial database-design process undertaken
 
 The Representation model required a fairly large amount of initial data, including different identities, categories, definitions, alternative names and associated pride flag references. Adding each record individually through the Django Admin interface would have been time-consuming.
 
-I therefore explored a quicker way of adding the initial data using Django fixtures and the `loaddata` management command. With guidance from ChatGPT, I identified this as a suitable approach for importing the initial dataset directly into the database using a JSON file.
+I therefore explored a quicker way of adding the initial data using Django fixtures and the `loaddata` management command. With substantial guidance from ChatGPT (OpenAI), I identified this as a suitable approach for importing the initial dataset directly into the database using a JSON file.
 
 This also provides a practical starting point for maintaining the data. The initial records can be imported in bulk, while individual representations can still be added, edited or updated later through the Django Admin interface if the catalogue needs to expand or change.
 
 This allowed me to consider both the initial development workload and how the data could be maintained as the project develops.
+
+### Kometa Catalogue Importer
+
+The Kometa Catalogue Importer was developed to populate and maintain the film catalogue using my own existing [Kometa](https://kometa.wiki/en/latest/) master YAML file (`Movies-LGBT.yml`). Rather than manually entering thousands of film records and collection memberships, I developed a custom Django management command to process the source catalogue and import its supported information into PostgreSQL.
+
+This part of the project received substantial technical support from ChatGPT (OpenAI), which assisted throughout the design, implementation, troubleshooting, testing and refinement of the importer.
+
+The development involved working with Django models and its Object-Relational Mapper (ORM), YAML processing, database transactions, data validation, source identification and automated testing using a Test-Driven Development (TDD) approach.
+
+The importer supports:
+- Creating new Film records using IMDb identifiers and reusing existing records without overwriting manually curated information.
+- Creating and maintaining Collections and their associated Kometa configuration.
+- Recording individual source appearances, including repeated appearances.
+- Retaining supported non-IMDb builder references as unresolved records rather than discarding them.
+- Tracking import runs and identifying changes between versions of the source YAML.
+- Flagging removed collection memberships for review rather than automatically deleting them.
+
+The importer defaults to a dry-run operation, allowing the proposed changes to be reviewed before they are applied to the database. The original Kometa YAML remains unchanged.
+
+**Running the importer**
+
+From the project directory, with the virtual environment activated:
+
+```bash
+python3 manage.py import_kometa ./data/kometa/Movies-LGBT.yml
+```
+
+To apply the import to the database:
+
+```bash
+python3 manage.py import_kometa ./data/kometa/Movies-LGBT.yml --apply
+```
+
+The importer uses a SHA-256 checksum to identify the source file version and avoid repeating an identical consecutive import. Updated versions can be imported while retaining the history of previous import runs.
+
+This development provided an opportunity to explore a more substantial backend process involving data extraction, validation, database relationships, transaction management, reconciliation and automated testing.
+
+I retained responsibility for development decisions, implementation, running tests and verifying the resulting database records, with ChatGPT providing substantial technical and learning support throughout the process.
 
 
 [Back to top](#pridemediadb)
@@ -841,6 +879,9 @@ Other References and Supporting Resources Used During Development:
 - Django Software Foundation (2025) Django documentation, version 5.2. Available at: https://docs.djangoproject.com/en/5.2/ (Accessed: 16 December 2026).
 - Django Software Foundation (n.d.) Database transactions. Django documentation. Available at: https://docs.djangoproject.com/en/5.2/topics/db/transactions/ (Accessed: 17 December 2026).
 - Django Software Foundation (n.d.) Database exceptions. Django documentation. Available at: https://docs.djangoproject.com/en/5.2/ref/exceptions/ (Accessed: 17 December 2026).
+-Django Software Foundation (n.d.) The Django admin site. Django documentation, version 5.2. Available at: https://docs.djangoproject.com/en/5.2/ref/contrib/admin/ (Accessed: 21 December 2026).
+- Django Software Foundation (n.d.) ModelAdmin list filters. Django documentation, version 5.2. Available at: https://docs.djangoproject.com/en/5.2/ref/contrib/admin/filters/ (Accessed: 21 December 2026).
+- Pretty Printed (2025) Intro to Customizing the Django Admin Dashboard [YouTube video] Available at: https://www.youtube.com/watch?v=YN_iUb3R5Cs (Accessed: 20 December 2026).
 - Python Software Foundation (n.d.) unittest — Unit testing framework. Python documentation. Available at: https://docs.python.org/3/library/unittest.html (Accessed: 17 December 2026).
 - MDN Web Docs (Standard for READMEs) Available at: (https://developer.mozilla.org/en-US/docs/Web/JavaScript) (Accessed: **TODO:** **December 2026).
 

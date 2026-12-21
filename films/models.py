@@ -13,6 +13,17 @@ class Language(models.Model):
         """Return the language name for readable display."""
         return self.name
 
+class Country(models.Model):
+    """Stores countries associated with films."""
+
+    name = models.CharField(max_length=100, unique=True)
+    code = models.CharField(max_length=10, unique=True)
+
+    def __str__(self):
+        """Return the country name for readable display."""
+        return self.name
+
+
 class Collection(models.Model):
     """Stores groups of films, such as Christmas LGBTQ and Boys on Film series."""
 
@@ -51,6 +62,12 @@ class Film(models.Model):
         null=True,
         blank=True,
         related_name='films'  # Allows retrieval of all films associated with a language.
+    )
+    # Countries associated with this film.
+    countries = models.ManyToManyField(
+        Country,
+        blank=True,
+        related_name='films'
     )
 
     # LGBTQ+ representations associated with this film.

@@ -12,6 +12,13 @@ from catalogue_import.kometa.extractor import (
     extract_imdb_memberships,
     extract_builder_references,
     extract_film_title,
+    extract_annotation_metadata,
+    extract_release_year,
+    extract_countries,
+    extract_director,
+    extract_runtime,
+    extract_original_title,
+    extract_film_metadata,
 )
 
 
@@ -592,6 +599,68 @@ class TestCatalogueExtractor(SimpleTestCase):
 
         self.assertEqual(result, None)
 
+    def test_extract_original_language(self):
+        """Extract the original language from a Kometa annotation."""
+
+        from catalogue_import.kometa.extractor import (
+            extract_original_language,
+        )
+
+        result = extract_original_language(
+            "Example Film (2020) {language-German}"
+        )
+
+        self.assertEqual(result, "German")
+
+    def test_extract_original_language_with_different_values(self):
+        """Extract different original-language values correctly."""
+
+        from catalogue_import.kometa.extractor import (
+            extract_original_language,
+        )
+
+        test_cases = [
+            ("Example Film {language-French}", "French"),
+            ("Example Film {language-Portuguese}", "Portuguese"),
+            ("Example Film {language-Thai}", "Thai"),
+        ]
+
+        for annotation, expected in test_cases:
+            with self.subTest(annotation=annotation):
+                self.assertEqual(
+                    extract_original_language(annotation),
+                    expected,
+                )
+
+    def test_missing_original_language_returns_none(self):
+        """An annotation without language metadata returns None."""
+
+        from catalogue_import.kometa.extractor import (
+            extract_original_language,
+        )
+
+        self.assertIsNone(
+            extract_original_language("Example Film (2020)")
+        )
+
+    def test_empty_annotation_returns_none_for_original_language(self):
+        """An empty annotation returns None."""
+
+        from catalogue_import.kometa.extractor import (
+            extract_original_language,
+        )
+
+        self.assertIsNone(extract_original_language(""))
+
+    def test_extract_film_metadata_includes_original_language(self):
+        """The combined metadata includes the original language."""
+
+        result = extract_film_metadata(
+            "Example Film (2020) {language-Danish}"
+        )
+
+        self.assertEqual(result["original_language"], "Danish")
+
 class BuilderReferenceExtractionTest(SimpleTestCase):
     """Tests extraction of non-IMDb Kometa builder references."""
 
@@ -701,4 +770,237 @@ class FilmTitleExtractionTest(SimpleTestCase):
         self.assertEqual(
             extract_film_title("# Blood Out of a Stone (2018) *** List Checked ***"),
             "Blood Out of a Stone",
+        )
+
+    def test_extracts_title_and_year_with_short_annotation(self):
+        annotation = "# Talk Me (2025 [Short])"
+
+        self.assertEqual(extract_film_title(annotation), "Talk Me")
+
+    def test_extracts_year_with_short_annotation(self):
+        from catalogue_import.kometa.extractor import extract_release_year
+
+        annotation = "# Talk Me (2025 [Short])"
+
+        self.assertEqual(extract_release_year(annotation), 2025)
+
+    def test_removes_original_title_metadata(self):
+        annotation = "# Breakfast {original_title-Frühstück?} ( )"
+
+        self.assertEqual(extract_film_title(annotation), "Breakfast")
+
+    def test_extracts_original_title_metadata(self):
+        from catalogue_import.kometa.extractor import extract_original_title
+
+        annotation = "# Breakfast {original_title-Frühstück?} ( )"
+
+        self.assertEqual(extract_original_title(annotation), "Frühstück?")
+
+    def test_extracts_runtime_metadata(self):
+        from catalogue_import.kometa.extractor import extract_runtime
+
+        annotation = (
+            "# HAVE WE MET BEFORE? {country-UK} "
+            "{runtime-12 mins} {director-Oliver Mason}"
+        )
+
+        self.assertEqual(extract_runtime(annotation), 12)
+
+    def test_extracts_country_metadata(self):
+        from catalogue_import.kometa.extractor import extract_countries
+
+        annotation = (
+            "# HAVE WE MET BEFORE? {country-UK} "
+            "{runtime-12 mins} {director-Oliver Mason}"
+        )
+
+        self.assertEqual(extract_countries(annotation), ["UK"])
+
+    def test_extracts_director_metadata(self):
+        from catalogue_import.kometa.extractor import extract_director
+
+        annotation = (
+            "# HAVE WE MET BEFORE? {country-UK} "
+            "{runtime-12 mins} {director-Oliver Mason}"
+        )
+
+        self.assertEqual(extract_director(annotation), "Oliver Mason")
+
+    def test_removes_short_and_director_metadata(self):
+        annotation = "# **Requited [Short] {director-Sal Bardo}**"
+
+        self.assertEqual(extract_film_title(annotation), "Requited")
+
+    def test_extracts_short_format(self):
+        from catalogue_import.kometa.extractor import extract_film_format
+
+        annotation = "# Talk Me (2025 [Short])"
+
+        self.assertEqual(extract_film_format(annotation), "Short")
+
+    def test_extracts_single_representation_code(self):
+        from catalogue_import.kometa.extractor import extract_representation_codes
+
+        annotation = "# Film Title (2025) [G]"
+
+        self.assertEqual(extract_representation_codes(annotation), ["G"])
+
+    def test_extracts_multiple_representation_codes(self):
+        from catalogue_import.kometa.extractor import extract_representation_codes
+
+        annotation = "# Film Title (2025) [G] [B]"
+
+        self.assertEqual(extract_representation_codes(annotation), ["G", "B"])
+
+    def test_preserves_unknown_representation_codes(self):
+        from catalogue_import.kometa.extractor import extract_representation_codes
+
+        annotation = "# Film Title (2025) [XYZ]"
+
+        self.assertEqual(extract_representation_codes(annotation), ["XYZ"])
+
+    def test_extracts_title_when_metadata_precedes_year(self):
+        annotation = "# Breakfast {original_title-Frühstück?} (2020)"
+
+        self.assertEqual(extract_film_title(annotation), "Breakfast")
+
+    def test_extracts_all_film_metadata_together(self):
+        from catalogue_import.kometa.extractor import extract_film_metadata
+
+        annotation = (
+            "# HAVE WE MET BEFORE? (2025) "
+            "{original_title-Have We Met Before?} "
+            "{country-UK} "
+            "{runtime-12 mins} "
+            "{director-Oliver Mason} [Short] [G]"
+        )
+
+        expected = {
+            "title": "HAVE WE MET BEFORE?",
+            "release_year": 2025,
+            "original_title": "Have We Met Before?",
+            "original_language": None,
+            "runtime": 12,
+            "countries": ["UK"],
+            "director": "Oliver Mason",
+            "film_format": "Short",
+            "representation_codes": ["G"],
+        }
+
+        self.assertEqual(extract_film_metadata(annotation), expected)
+
+    def test_extract_film_metadata_with_no_annotation(self):
+        from catalogue_import.kometa.extractor import extract_film_metadata
+
+        expected = {
+            "title": None,
+            "release_year": None,
+            "original_title": None,
+            "original_language": None,
+            "runtime": None,
+            "countries": [],
+            "director": None,
+            "film_format": None,
+            "representation_codes": [],
+        }
+
+        self.assertEqual(extract_film_metadata(None), expected)
+
+    def test_extracts_combined_representation_codes(self):
+        from catalogue_import.kometa.extractor import extract_representation_codes
+
+        annotation = "# Film Title (2022) [T/NB] [G/Q]"
+
+        self.assertEqual(
+            extract_representation_codes(annotation),
+            ["T", "NB", "G", "Q"],
+        )
+
+    def test_ignores_non_representation_bracket_annotations(self):
+        from catalogue_import.kometa.extractor import extract_representation_codes
+
+        annotation = (
+            "# Film Title (2022) [G] [Short] "
+            "[Christmas] [Swedish] [Documentary]"
+        )
+
+        self.assertEqual(
+            extract_representation_codes(annotation),
+            ["G"],
+        )
+
+    def test_removes_representation_codes_from_title_without_year(self):
+        annotation = "# Film Title [G] [T/NB]"
+
+        self.assertEqual(
+            extract_film_title(annotation),
+            "Film Title",
+        )
+
+    def test_extracts_country_from_legacy_parentheses(self):
+        """Extract a country from a legacy parenthetical annotation."""
+
+        annotation = "# HAVE WE MET BEFORE? (UK, 12 mins) Dir. Oliver Mason"
+
+        self.assertEqual(extract_countries(annotation), ["UK"])
+
+
+    def test_extracts_runtime_from_legacy_parentheses(self):
+        """Extract runtime from a legacy parenthetical annotation."""
+
+        annotation = "# HAVE WE MET BEFORE? (UK, 12 mins) Dir. Oliver Mason"
+
+        self.assertEqual(extract_runtime(annotation), 12)
+
+
+    def test_extracts_director_from_legacy_dir_annotation(self):
+        """Extract a director from the legacy Dir. annotation format."""
+
+        annotation = "# HAVE WE MET BEFORE? (UK, 12 mins) Dir. Oliver Mason"
+
+        self.assertEqual(extract_director(annotation), "Oliver Mason")
+
+
+    def test_extracts_alternative_title_separately_from_original_title(self):
+        """Keep alternative titles distinct from original titles."""
+
+        annotation = "# Time Off (1990) [G] [Short] {alternative_title-After}"
+
+        metadata = extract_annotation_metadata(annotation)
+
+        self.assertEqual(metadata["alternative_title"], "After")
+        self.assertIsNone(extract_original_title(annotation))
+
+
+    def test_does_not_infer_year_from_ambiguous_year_annotation(self):
+        """Do not select a definitive year from an ambiguous annotation."""
+
+        annotation = "# Illegal Tender (1987 OR 1988) [Short]"
+
+        self.assertIsNone(extract_release_year(annotation))
+
+
+    def test_preserves_multiple_directors_from_legacy_dir_annotation(self):
+        """Preserve the complete director value when multiple directors are listed."""
+
+        annotation = (
+            "# WINTER (2021) (Mexico, 16 mins) "
+            "Dir. Luis Pacheco, Rafael Ruiz Espejo"
+        )
+
+        self.assertEqual(
+            extract_director(annotation),
+            "Luis Pacheco, Rafael Ruiz Espejo",
+        )
+
+    def test_removes_legacy_country_runtime_and_director_from_title(self):
+        """Remove legacy metadata when extracting the film title."""
+
+        annotation = (
+            "# HAVE WE MET BEFORE? (UK, 12 mins) Dir. Oliver Mason"
+        )
+
+        self.assertEqual(
+            extract_film_title(annotation),
+            "HAVE WE MET BEFORE?",
         )

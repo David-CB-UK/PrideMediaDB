@@ -18,6 +18,7 @@ class Representation(models.Model):
         ('relationship_identity', 'Relationship identity'),
         ('umbrella_classification', 'Umbrella classification'),
         ('descriptive_metadata', 'Descriptive metadata'),
+        ('narrative_representation', 'Narrative representation'),
     ]
 
     # Full display name of the representation.
