@@ -1,4 +1,5 @@
 from django.db import models
+from cloudinary.models import CloudinaryField
 
 # Create your models here.
 
@@ -54,6 +55,8 @@ class Film(models.Model):
     # Duration of the film in minutes.
     runtime = models.PositiveIntegerField(null=True, blank=True)
     synopsis = models.TextField(blank=True)
+    # Stores the film's poster image on Cloudinary.
+    featured_image = CloudinaryField('image', default='placeholder')
     tagline = models.CharField(max_length=500, blank=True)
     # The language in which the film was originally produced. This is a foreign key to the Language model.
     original_language = models.ForeignKey(
