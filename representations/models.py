@@ -1,4 +1,5 @@
 from django.db import models
+from cloudinary.models import CloudinaryField
 
 # Create your models here.
 
@@ -39,6 +40,8 @@ class Representation(models.Model):
 
     # Name of the associated pride flag, where applicable.
     flag_name = models.CharField(max_length=100, blank=True)
+    # Stores the representation's pride flag image on Cloudinary.
+    flag_image = CloudinaryField('image', blank=True)
     # Reference to the pride flag image, stored locally or hosted externally.
     flag_reference = models.CharField(max_length=500, blank=True)
 
