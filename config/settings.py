@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     'films',
     'representations',
     'catalogue_import.apps.CatalogueImportConfig',
+    'classifications',
 ]
 
 MIDDLEWARE = [
@@ -128,7 +129,7 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 # Additional directory containing project-wide static files
 STATICFILES_DIRS = [BASE_DIR / 'assets',]
 # Directory where collectstatic gathers static files for deployment
