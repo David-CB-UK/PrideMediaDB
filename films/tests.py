@@ -1,6 +1,6 @@
 
 from django.test import TestCase
-from films.models import Film, Language, Country, Collection, CollectionMembership
+from films.models import Film, Language, Country, Collection, CollectionMembership, Genre, Keyword, ProductionCompany
 from representations.models import Representation
 from django.db.models import ProtectedError
 from django.db import IntegrityError, transaction
@@ -250,6 +250,129 @@ class FilmModelTest(TestCase):
 
         self.assertTrue(film.needs_enrichment)
 
+class GenreModelTest(TestCase):
+
+    def test_genre_creation(self):
+        genre = Genre.objects.create(
+            tmdb_id=35,
+            name="Comedy"
+        )
+
+        self.assertEqual(genre.tmdb_id, 35)
+        self.assertEqual(genre.name, "Comedy")
+
+    def test_genre_string_representation(self):
+        genre = Genre.objects.create(
+            tmdb_id=18,
+            name="Drama"
+        )
+
+        self.assertEqual(str(genre), "Drama")
+
+    def test_genre_tmdb_id_must_be_unique(self):
+        Genre.objects.create(tmdb_id=35, name="Comedy")
+
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                Genre.objects.create(tmdb_id=35, name="Different Comedy")
+
+    def test_genre_can_be_associated_with_multiple_films(self):
+        genre = Genre.objects.create(tmdb_id=35, name="Comedy")
+
+        film_one = Film.objects.create(title="Film One")
+        film_two = Film.objects.create(title="Film Two")
+
+        film_one.genres.add(genre)
+        film_two.genres.add(genre)
+
+        self.assertEqual(genre.films.count(), 2)
+        self.assertIn(film_one, genre.films.all())
+        self.assertIn(film_two, genre.films.all())
+
+    def test_film_can_have_multiple_genres(self):
+        film = Film.objects.create(title="Test Film")
+
+        comedy = Genre.objects.create(tmdb_id=35, name="Comedy")
+        drama = Genre.objects.create(tmdb_id=18, name="Drama")
+
+        film.genres.add(comedy, drama)
+
+        self.assertEqual(film.genres.count(), 2)
+        self.assertIn(comedy, film.genres.all())
+        self.assertIn(drama, film.genres.all())
+
+    def test_film_can_exist_without_genres(self):
+        film = Film.objects.create(title="Unknown Genre Film")
+
+        self.assertEqual(film.genres.count(), 0)
+
+class KeywordModelTest(TestCase):
+
+    def test_keyword_creation(self):
+        keyword = Keyword.objects.create(
+            tmdb_id=12345,
+            name="coming of age"
+        )
+
+        self.assertEqual(keyword.tmdb_id, 12345)
+        self.assertEqual(keyword.name, "coming of age")
+
+    def test_keyword_string_representation(self):
+        keyword = Keyword.objects.create(
+            tmdb_id=12346,
+            name="friendship"
+        )
+
+        self.assertEqual(str(keyword), "friendship")
+
+    def test_keyword_tmdb_id_must_be_unique(self):
+        Keyword.objects.create(tmdb_id=12345, name="coming of age")
+
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                Keyword.objects.create(
+                    tmdb_id=12345,
+                    name="different keyword"
+                )
+
+    def test_keyword_can_be_associated_with_multiple_films(self):
+        keyword = Keyword.objects.create(
+            tmdb_id=12345,
+            name="coming of age"
+        )
+
+        film_one = Film.objects.create(title="Film One")
+        film_two = Film.objects.create(title="Film Two")
+
+        film_one.keywords.add(keyword)
+        film_two.keywords.add(keyword)
+
+        self.assertEqual(keyword.films.count(), 2)
+        self.assertIn(film_one, keyword.films.all())
+        self.assertIn(film_two, keyword.films.all())
+
+    def test_film_can_have_multiple_keywords(self):
+        film = Film.objects.create(title="Test Film")
+
+        friendship = Keyword.objects.create(
+            tmdb_id=12345,
+            name="friendship"
+        )
+        identity = Keyword.objects.create(
+            tmdb_id=12346,
+            name="identity"
+        )
+
+        film.keywords.add(friendship, identity)
+
+        self.assertEqual(film.keywords.count(), 2)
+        self.assertIn(friendship, film.keywords.all())
+        self.assertIn(identity, film.keywords.all())
+
+    def test_film_can_exist_without_keywords(self):
+        film = Film.objects.create(title="Film Without Keywords")
+
+        self.assertEqual(film.keywords.count(), 0)
 
 class CollectionModelTest(TestCase):
 
@@ -318,6 +441,117 @@ class CollectionModelTest(TestCase):
 
         self.assertEqual(collection.kometa_metadata, metadata)
 
+class ProductionCompanyModelTest(TestCase):
+
+    def test_production_company_creation(self):
+        company = ProductionCompany.objects.create(
+            tmdb_id=12345,
+            name="Test Productions"
+        )
+
+        self.assertEqual(company.tmdb_id, 12345)
+        self.assertEqual(company.name, "Test Productions")
+        self.assertIsNone(company.origin_country)
+
+    def test_production_company_string_representation(self):
+        company = ProductionCompany.objects.create(
+            tmdb_id=12346,
+            name="Film Studios"
+        )
+
+        self.assertEqual(str(company), "Film Studios")
+
+    def test_production_company_tmdb_id_must_be_unique(self):
+        ProductionCompany.objects.create(
+            tmdb_id=12345,
+            name="Test Productions"
+        )
+
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                ProductionCompany.objects.create(
+                    tmdb_id=12345,
+                    name="Different Productions"
+                )
+
+    def test_production_company_can_have_an_origin_country(self):
+        country = Country.objects.create(
+            name="United Kingdom",
+            code="GB"
+        )
+
+        company = ProductionCompany.objects.create(
+            tmdb_id=12345,
+            name="British Productions",
+            origin_country=country
+        )
+
+        self.assertEqual(company.origin_country, country)
+        self.assertIn(company, country.production_companies.all())
+
+    def test_production_company_can_exist_without_origin_country(self):
+        company = ProductionCompany.objects.create(
+            tmdb_id=12346,
+            name="International Productions"
+        )
+
+        self.assertIsNone(company.origin_country)
+
+    def test_deleting_country_preserves_production_company(self):
+        country = Country.objects.create(
+            name="France",
+            code="FR"
+        )
+
+        company = ProductionCompany.objects.create(
+            tmdb_id=12347,
+            name="French Productions",
+            origin_country=country
+        )
+
+        country.delete()
+        company.refresh_from_db()
+
+        self.assertIsNone(company.origin_country)
+
+    def test_production_company_can_be_associated_with_multiple_films(self):
+        company = ProductionCompany.objects.create(
+            tmdb_id=12345,
+            name="Test Productions"
+        )
+
+        film_one = Film.objects.create(title="Film One")
+        film_two = Film.objects.create(title="Film Two")
+
+        film_one.production_companies.add(company)
+        film_two.production_companies.add(company)
+
+        self.assertEqual(company.films.count(), 2)
+        self.assertIn(film_one, company.films.all())
+        self.assertIn(film_two, company.films.all())
+
+    def test_film_can_have_multiple_production_companies(self):
+        film = Film.objects.create(title="Test Film")
+
+        company_one = ProductionCompany.objects.create(
+            tmdb_id=12345,
+            name="Studio One"
+        )
+        company_two = ProductionCompany.objects.create(
+            tmdb_id=12346,
+            name="Studio Two"
+        )
+
+        film.production_companies.add(company_one, company_two)
+
+        self.assertEqual(film.production_companies.count(), 2)
+        self.assertIn(company_one, film.production_companies.all())
+        self.assertIn(company_two, film.production_companies.all())
+
+    def test_film_can_exist_without_production_companies(self):
+        film = Film.objects.create(title="Independent Film")
+
+        self.assertEqual(film.production_companies.count(), 0)
 
 class CollectionMembershipModelTest(TestCase):
 
