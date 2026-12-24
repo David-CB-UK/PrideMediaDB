@@ -52,20 +52,31 @@ class Film(models.Model):
     release_year = models.PositiveIntegerField(null=True, blank=True)
     # Indicates whether the film record needs further catalogue information.
     needs_enrichment = models.BooleanField(default=False)
+
     # Duration of the film in minutes.
     runtime = models.PositiveIntegerField(null=True, blank=True)
     synopsis = models.TextField(blank=True)
+
     # Stores the film's poster image on Cloudinary.
     featured_image = CloudinaryField('image', default='placeholder')
     tagline = models.CharField(max_length=500, blank=True)
-    # The language in which the film was originally produced. This is a foreign key to the Language model.
+
+    # The language in which the film was originally produced.
     original_language = models.ForeignKey(
         Language,
-        on_delete=models.PROTECT,  # Prevents deletion of a language used by existing films.
+        on_delete=models.PROTECT,
         null=True,
         blank=True,
-        related_name='films'  # Allows retrieval of all films associated with a language.
+        related_name='films'
     )
+
+    # All languages spoken in the film.
+    spoken_languages = models.ManyToManyField(
+        Language,
+        blank=True,
+        related_name='spoken_in_films'
+    )
+
     # Countries associated with this film.
     countries = models.ManyToManyField(
         Country,
@@ -86,6 +97,20 @@ class Film(models.Model):
     tmdb_id = models.CharField(max_length=20, unique=True, null=True, blank=True)
     tvdb_id = models.CharField(max_length=20, unique=True, null=True, blank=True)
 
+    # TMDb metadata
+    tmdb_popularity = models.FloatField(null=True, blank=True)
+    tmdb_vote_average = models.FloatField(null=True, blank=True)
+    tmdb_vote_count = models.PositiveIntegerField(null=True, blank=True)
+
+    budget = models.BigIntegerField(null=True, blank=True)
+    revenue = models.BigIntegerField(null=True, blank=True)
+
+    homepage = models.URLField(blank=True)
+    status = models.CharField(max_length=50, blank=True)
+    adult = models.BooleanField(null=True, blank=True)
+
+    tmdb_last_synced_at = models.DateTimeField(null=True, blank=True)
+
     # Timestamp fields to track when a film record was created and last updated.
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -93,6 +118,69 @@ class Film(models.Model):
     def __str__(self):
         """Return the film title for readable display."""
         return self.title
+
+    # Genres associated with this film.
+    genres = models.ManyToManyField(
+        'Genre',
+        blank=True,
+        related_name='films'
+    )
+
+    # Keywords associated with this film.
+    keywords = models.ManyToManyField(
+        'Keyword',
+        blank=True,
+        related_name='films'
+    )
+
+    # Production companies associated with this film.
+    production_companies = models.ManyToManyField(
+        'ProductionCompany',
+        blank=True,
+        related_name='films'
+    )
+
+
+class ProductionCompany(models.Model):
+    """A production company recorded by TMDb."""
+
+    tmdb_id = models.PositiveIntegerField(unique=True)
+    name = models.CharField(max_length=255)
+    origin_country = models.ForeignKey(
+        Country,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='production_companies'
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.name
+
+class Keyword(models.Model):
+    """A film keyword recorded by TMDb."""
+
+    tmdb_id = models.PositiveIntegerField(unique=True)
+    name = models.CharField(max_length=255)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.name
+
+class Genre(models.Model):
+    """A film genre recorded by TMDb."""
+
+    tmdb_id = models.PositiveIntegerField(unique=True)
+    name = models.CharField(max_length=100)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.name
+
 
 class CollectionMembership(models.Model):
     """Links films to collections while preserving their source appearances."""
