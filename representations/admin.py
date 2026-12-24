@@ -12,6 +12,8 @@ class RepresentationAdmin(admin.ModelAdmin):
         "name",
         "code",
         "category",
+        "flag_name",
+        "flag_image",
     )
 
     # Allow administrators to filter representations by category.
