@@ -873,9 +873,24 @@ Other References and Supporting Resources Used During Development:
 **_Books_**
 - Melé, A. (2024) Django 5 by example: Build powerful and reliable Python web applications from scratch. 5th edn. Birmingham: Packt Publishing.
 
+**_Online Images_**
+
+- British Board of Film Classification (2019) [*BBFC PG 2019*](classifications/images/classification-symbols/BBFC%20classification/330px-BBFC_PG_2019.png) [PNG image]. Wikimedia Commons. Available at: https://commons.wikimedia.org/wiki/File:BBFC_PG_2019.svg (Accessed: 24 December 2026).
+- British Board of Film Classification (2019) [*BBFC U 2019*](classifications/images/classification-symbols/BBFC%20classification/330px-BBFC_U_2019.png) [PNG image]. Wikimedia Commons. Available at: https://commons.wikimedia.org/wiki/File:BBFC_U_2019.svg (Accessed: 24 December 2026).
+- British Board of Film Classification (2019) [*BBFC 12 2019*](classifications/images/classification-symbols/BBFC%20classification/250px-BBFC_12_2019.png) [PNG image]. Wikimedia Commons. Available at: https://commons.wikimedia.org/wiki/File:BBFC_12_2019.svg (Accessed: 24 December 2026).
+- British Board of Film Classification (2019) [*BBFC 12A 2019*](classifications/images/classification-symbols/BBFC%20classification/250px-BBFC_12A_2019.png) [PNG image]. Wikimedia Commons. Available at: https://commons.wikimedia.org/wiki/File:BBFC_12A_2019.svg (Accessed: 24 December 2026).
+- British Board of Film Classification (2019) [*BBFC 15 2019*](classifications/images/classification-symbols/BBFC%20classification/250px-BBFC_15_2019.png) [PNG image]. Wikimedia Commons. Available at: https://commons.wikimedia.org/wiki/File:BBFC_15_2019.svg (Accessed: 24 December 2026).
+- British Board of Film Classification (2019) [*BBFC 18 2019*](classifications/images/classification-symbols/BBFC%20classification/250px-BBFC_18_2019.png) [PNG image]. Wikimedia Commons. Available at: https://commons.wikimedia.org/wiki/File:BBFC_18_2019.svg (Accessed: 24 December 2026).
+- British Board of Film Classification (2019) [*BBFC R18 2019*](classifications/images/classification-symbols/BBFC%20classification/250px-BBFC_R18_2019.png) [PNG image]. Wikimedia Commons. Available at: https://commons.wikimedia.org/wiki/File:BBFC_R18_2019.svg (Accessed: 24 December 2026).
+- British Board of Film Classification (1970–1982) [*BBFC X 1970–1982*](classifications/images/classification-symbols/BBFC%20classification/330px-BBFC_X_1970_1982.png) [PNG image]. Wikimedia Commons. Available at: https://commons.wikimedia.org/wiki/File:BBFC_X_1970_1982.png (Accessed: 24 December 2026).
+- Brooks, S. (2013) [*Not Rated (NR) classification logo*](classifications/images/classification-symbols/nr_logo.png) [PNG image]. Flixified. Available at: https://flixified.blogspot.com/p/movie-ratings-written-in-english.html (Accessed: 24 December 2026).
+- Zenphia (2024) [*Unofficial BBFC Belfast 15A 2019*](classifications/images/classification-symbols/BBFC%20classification/Unofficial_BBFC_Belfast_15A_2019.webp) [WEBP image]. Wikimedia Commons. Available at: https://commons.wikimedia.org/wiki/File:Unofficial_BBFC_Belfast_15A_2019.svg (Accessed: 24 December 2026).
+
+
 **_Online_**
 
 - **TODO:** Add CI materials website
+
 - Django Software Foundation (2025) Django documentation, version 5.2. Available at: https://docs.djangoproject.com/en/5.2/ (Accessed: 16 December 2026).
 - Django Software Foundation (n.d.) Database transactions. Django documentation. Available at: https://docs.djangoproject.com/en/5.2/topics/db/transactions/ (Accessed: 17 December 2026).
 - Django Software Foundation (n.d.) Database exceptions. Django documentation. Available at: https://docs.djangoproject.com/en/5.2/ref/exceptions/ (Accessed: 17 December 2026).
