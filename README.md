@@ -866,7 +866,7 @@ The file contained sensitive configuration values, including:
 
 The issue was caused by an incomplete `.gitignore` configuration.
 
-The existing ignore rules included `.env` and `.env.py`, but did not explicitly include `env.py`, which was the actual filename being used.
+The problem was that my existing ignore rules in `.gitignore` already excluded `.env`, `.env.py` and `.env.*`, but did not explicitly include `env.py`, which was the actual filename being used, because the filename did not match any of those rules, Git continued to track it and include it in the repository.
 
 Consequently, Git continued tracking the file. Adding an ignore rule alone would not have removed a file that was already tracked or its contents from previous commits.
 

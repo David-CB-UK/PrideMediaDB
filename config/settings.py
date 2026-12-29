@@ -11,7 +11,6 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 import os
-import env
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -46,7 +45,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'cloudinary_storage', # must be immediately after `django.contrib.staticfiles`
-    'cloudinary',                # This one 
+    'cloudinary',                # & This one 
     'home',
     'films',
     'representations',
