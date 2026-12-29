@@ -56,14 +56,15 @@
    * [Frameworks and Libraries](#frameworks-and-libraries)
    * [Database Technology](#database-technology)
    * [Development and Version Control](#development-and-version-control)
-9. [Testing](#testing)
-10. [Deployment](#deployment)
-11. [Project Structure](#project-structure)
-12. [Credits](#credits)
-13. [References](#references)
-14. [Acknowledgements](#acknowledgements)
-15. [Future Development](#future-development)
-16. [Reflections](#reflections)
+9. [Security and Credential Management](#security-and-credential-management)
+10. [Testing](#testing)
+11. [Deployment](#deployment)
+12. [Project Structure](#project-structure)
+13. [Credits](#credits)
+14. [References](#references)
+15. [Acknowledgements](#acknowledgements)
+16. [Future Development](#future-development)
+17. [Reflections](#reflections)
 
 ---
 
@@ -833,6 +834,105 @@ The following technologies, frameworks, APIs _*(TODO:)*_ and development tools h
 ---
 
 ### Development and Version Control
+
+[Back to top](#pridemediadb)
+
+---
+
+## Security and Credential Management
+
+This section documents the approach taken to managing application credentials and environment-specific configuration during development, including a security incident identified during development across multiple computers and the subsequent remediation.
+
+### Security Incident — 29 December 2026
+
+#### Discovery
+
+During development, I maintain separate working environments on my MacBook Pro and iMac, allowing me to work flexibly and continue development when away from my main computer.
+
+After updating the iMac from GitHub with changes pushed from the MacBook Pro, I noticed that the `env.py` file had also been copied across.
+
+This prompted me to investigate why the file was present on both computers and whether it was being tracked by Git.
+
+The investigation identified that `env.py` had previously been committed to the PrideMediaDB Git repository and pushed to GitHub. Although the file was excluded from my intended environment-specific configuration, it had been included in the repository's historical commits.
+
+The file contained sensitive configuration values, including:
+
+- Django `SECRET_KEY`
+- TMDb API Read Access Token
+- Cloudinary connection credentials (`CLOUDINARY_URL`)
+- PostgreSQL database connection credentials (`DATABASE_URL`)
+
+#### Root Cause
+
+The issue was caused by an incomplete `.gitignore` configuration.
+
+The existing ignore rules included `.env` and `.env.py`, but did not explicitly include `env.py`, which was the actual filename being used.
+
+Consequently, Git continued tracking the file. Adding an ignore rule alone would not have removed a file that was already tracked or its contents from previous commits.
+
+#### Immediate Remediation
+
+The following changes were made with the help of [ChatGPT](https://chatgpt.com):
+
+1. Updated `.gitignore` to explicitly exclude `env.py`.
+2. Removed `env.py` from Git tracking while retaining the local file on both computers.
+3. Removed the `import env` statement from `config/settings.py`.
+4. Confirmed that Django settings load environment variables from the local `.env` file, with production configuration supplied through Heroku Config Vars.
+5. Generated a replacement Django secret key and updated the relevant environments.
+6. Regenerated the TMDb API Read Access Token and updated both local environments and Heroku.
+7. Created a separate Cloudinary service-user credential and updated the local environments and Heroku.
+
+#### Git History Rewrite
+
+Removing `env.py` from the latest version of the repository did not remove it from earlier commits. A history rewrite was therefore required.
+
+I installed `git-filter-repo` and used the following command on both computers:
+
+```bash
+git filter-repo --force --path env.py --invert-paths
+```
+
+Before rewriting the history, I created separate Git bundle backups on the MacBook Pro and iMac.
+
+The rewritten history was then force-pushed from the MacBook Pro to GitHub, replacing the previous `main` branch history. The repository and its project files were retained.
+
+The updated `main` branch points to commit:
+
+`f5e182a` — Remove environment secrets from version control
+
+The iMac was subsequently synchronised with the rewritten GitHub history, ensuring both development environments used the same cleaned commit history.
+
+#### Verification
+
+The following checks were completed:
+
+- Confirmed that `git log --all --oneline -- env.py` returned no results on both computers.
+- Confirmed that the local `env.py` files remained available.
+- Confirmed that `.gitignore` correctly excludes `env.py`.
+- Confirmed that both computers and GitHub's `main` branch use the rewritten history.
+- Checked the additional published GitHub branches and fetched pull request 41. No reachable `env.py` history was found in the checked references.
+- Confirmed that the Django test suite had previously passed on both development environments, with 196 tests passing on each.
+
+#### Outstanding Security Considerations
+
+The history rewrite removes the identified `env.py` file from the checked Git history. However, this does not establish that every possible credential has been removed from every historical file or external copy of the repository.
+
+A wider repository-wide secret scan remains necessary to check for credentials that may have been committed elsewhere.
+
+I also created backup copies of the repository before cleaning up its Git history. These backups still contain the old `env.py` file, so I have kept them locally and will not upload or share them.
+
+#### Lessons Learned
+
+This incident highlighted the importance of:
+
+- Correctly configuring `.gitignore` before committing environment-specific files.
+- Checking which files are tracked by Git rather than relying solely on ignore rules.
+- Keeping credentials separate from application source code.
+- Rotating credentials when exposure is identified.
+- Understanding that removing a file from the latest commit does not remove it from Git history.
+- Verifying the results of a history rewrite across repository branches and other references.
+
+The project now uses environment-based configuration without importing the previous `env.py` module. The identified file has been removed from the rewritten Git history, and replacement credentials have been configured for the relevant development and production environments.
 
 [Back to top](#pridemediadb)
 
