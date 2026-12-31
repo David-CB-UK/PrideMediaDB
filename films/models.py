@@ -1,5 +1,7 @@
-from django.db import models
+from django.db import models, transaction
+from django.utils import timezone
 from cloudinary.models import CloudinaryField
+from django.core.exceptions import ValidationError
 
 # Create your models here.
 
@@ -59,6 +61,17 @@ class Film(models.Model):
 
     # Stores the film's poster image on Cloudinary.
     featured_image = CloudinaryField('image', default='placeholder')
+    class FeaturedImageSource(models.TextChoices):
+        PLACEHOLDER = "placeholder", "Placeholder"
+        MANUAL = "manual", "Manually curated"
+        TMDB = "tmdb", "TMDb"
+        OTHER = "other", "Other provider"
+
+    featured_image_source = models.CharField(
+        max_length=20,
+        choices=FeaturedImageSource.choices,
+        default=FeaturedImageSource.PLACEHOLDER
+    )
     tagline = models.CharField(max_length=500, blank=True)
 
     # The language in which the film was originally produced.
@@ -140,6 +153,152 @@ class Film(models.Model):
         related_name='films'
     )
 
+class FilmArtwork(models.Model):
+    """Stores additional artwork associated with a film."""
+
+    class ArtworkType(models.TextChoices):
+        POSTER = "poster", "Poster"
+        BACKDROP = "backdrop", "Backdrop"
+        STILL = "still", "Still"
+        LOGO = "logo", "Logo"
+        BANNER = "banner", "Banner"
+
+    film = models.ForeignKey(
+        Film,
+        on_delete=models.CASCADE,
+        related_name="artworks"
+    )
+
+    artwork_type = models.CharField(
+        max_length=20,
+        choices=ArtworkType.choices
+    )
+
+    # Identifies the provider, such as TMDb or a future backup source.
+    source_provider = models.CharField(max_length=30)
+
+    # Stores the provider's image path or reference, not a constructed image URL.
+    source_reference = models.CharField(max_length=500)
+
+    # Image dimensions supplied by the artwork provider.
+    width = models.PositiveIntegerField(null=True, blank=True)
+    height = models.PositiveIntegerField(null=True, blank=True)
+
+    # Language associated with the artwork, where supplied.
+    language_code = models.CharField(
+        max_length=10,
+        null=True,
+        blank=True
+    )
+
+    # Provider-supplied artwork rating and number of votes.
+    source_rating = models.FloatField(null=True, blank=True)
+    source_rating_count = models.PositiveIntegerField(
+        null=True,
+        blank=True
+    )
+
+    # Stores the downloaded artwork in Cloudinary when available.
+    image = CloudinaryField(
+        "image",
+        blank=True,
+        null=True
+    )
+
+    # Indicates whether this artwork is the selected image for its type.
+    is_selected = models.BooleanField(default=False)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["film", "source_provider", "source_reference"],
+                name="unique_film_artwork_source"
+            ),
+            models.UniqueConstraint(
+                fields=["film", "artwork_type"],
+                condition=models.Q(is_selected=True),
+                name="unique_selected_artwork_per_film_type"
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.get_artwork_type_display()} for {self.film.title}"
+
+    def select_for_display(self, *, override_manual=False):
+        """Select artwork and synchronise the displayed poster when appropriate."""
+
+        if self.pk is None:
+            raise ValueError(
+                "Artwork must be saved before it can be selected."
+            )
+
+        # Artwork must have an uploaded image before selection.
+        if not self.image:
+            raise ValidationError(
+                "Artwork must have a Cloudinary image before it "
+                "can be selected."
+            )
+
+        with transaction.atomic():
+            # Lock the film while changing its artwork selection.
+            film = Film.objects.select_for_update().get(pk=self.film_id)
+
+            # Protect manually curated posters from automatic replacement.
+            if (
+                self.artwork_type == self.ArtworkType.POSTER
+                and film.featured_image_source == Film.FeaturedImageSource.MANUAL
+                and not override_manual
+            ):
+                raise ValidationError(
+                    "This film has a manually curated poster. "
+                    "An explicit override is required."
+                )
+
+            now = timezone.now()
+
+            # Deselect previously selected artwork of the same type.
+            type(self).objects.filter(
+                film_id=self.film_id,
+                artwork_type=self.artwork_type,
+                is_selected=True
+            ).exclude(pk=self.pk).update(
+                is_selected=False,
+                updated_at=now
+            )
+
+            # Select this artwork.
+            self.is_selected = True
+            self.updated_at = now
+            self.save(update_fields=["is_selected", "updated_at"])
+
+            # Synchronise a selected poster with the Film display field.
+            if self.artwork_type == self.ArtworkType.POSTER and self.image:
+
+                film.featured_image = self.image
+
+                provider = self.source_provider.casefold()
+
+                if provider == "tmdb":
+                    film.featured_image_source = (
+                        Film.FeaturedImageSource.TMDB
+                    )
+                elif provider == "manual":
+                    film.featured_image_source = (
+                        Film.FeaturedImageSource.MANUAL
+                    )
+                else:
+                    film.featured_image_source = (
+                        Film.FeaturedImageSource.OTHER
+                    )
+
+                film.save(update_fields=[
+                    "featured_image",
+                    "featured_image_source",
+                    "updated_at"
+                ])
 
 class ProductionCompany(models.Model):
     """A production company recorded by TMDb."""

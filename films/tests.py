@@ -1,10 +1,11 @@
 
 from django.test import TestCase
 from films.models import Film, Language, Country, Collection, CollectionMembership, Genre, Keyword, ProductionCompany
+from films import models
 from representations.models import Representation
 from django.db.models import ProtectedError
 from django.db import IntegrityError, transaction
-
+from django.core.exceptions import ValidationError
 
 class LanguageModelTest(TestCase):
 
@@ -706,3 +707,284 @@ class CollectionMembershipModelTest(TestCase):
         )
 
         self.assertFalse(membership.needs_review)
+
+class FilmArtworkModelTest(TestCase):
+
+    def test_artwork_can_be_linked_to_a_film(self):
+        film = Film.objects.create(
+            title="Portrait of a Lady on Fire"
+        )
+
+        artwork = models.FilmArtwork.objects.create(
+            film=film,
+            artwork_type="poster",
+            source_provider="tmdb",
+            source_reference="/poster.jpg"
+        )
+
+        self.assertEqual(artwork.film, film)
+        self.assertEqual(
+            film.artworks.get(pk=artwork.pk),
+            artwork
+        )
+        self.assertEqual(artwork.source_provider, "tmdb")
+        self.assertEqual(artwork.source_reference, "/poster.jpg")
+
+    def test_duplicate_artwork_source_reference_is_rejected(self):
+        film = Film.objects.create(
+            title="Portrait of a Lady on Fire"
+        )
+
+        models.FilmArtwork.objects.create(
+            film=film,
+            artwork_type="poster",
+            source_provider="tmdb",
+            source_reference="/poster.jpg"
+        )
+
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                models.FilmArtwork.objects.create(
+                    film=film,
+                    artwork_type="poster",
+                    source_provider="tmdb",
+                    source_reference="/poster.jpg"
+                )
+
+    def test_artwork_can_be_selected_for_display(self):
+        film = Film.objects.create(
+            title="Portrait of a Lady on Fire"
+        )
+
+        # Simulate artwork already uploaded to Cloudinary.
+        # Use the selection method to test the actual selection behaviour.
+        artwork = models.FilmArtwork.objects.create(
+            film=film,
+            artwork_type="poster",
+            source_provider="tmdb",
+            source_reference="/poster.jpg",
+            image="film-artwork/test-poster"
+        )
+
+        artwork.select_for_display()
+        artwork.refresh_from_db()
+
+        self.assertTrue(artwork.is_selected)
+
+    def test_only_one_artwork_per_type_can_be_selected(self):
+        film = Film.objects.create(
+            title="Portrait of a Lady on Fire"
+        )
+
+        models.FilmArtwork.objects.create(
+            film=film,
+            artwork_type="poster",
+            source_provider="tmdb",
+            source_reference="/poster-1.jpg",
+            is_selected=True
+        )
+
+        # A second selected poster for the same film must be rejected.
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                models.FilmArtwork.objects.create(
+                    film=film,
+                    artwork_type="poster",
+                    source_provider="tmdb",
+                    source_reference="/poster-2.jpg",
+                    is_selected=True
+                )
+
+        # A selected backdrop should still be allowed.
+        backdrop = models.FilmArtwork.objects.create(
+            film=film,
+            artwork_type="backdrop",
+            source_provider="tmdb",
+            source_reference="/backdrop.jpg",
+            is_selected=True
+        )
+
+        self.assertTrue(backdrop.is_selected)
+
+    def test_selecting_new_artwork_replaces_previous_selection(self):
+        film = Film.objects.create(
+            title="Portrait of a Lady on Fire"
+        )
+
+        first_poster = models.FilmArtwork.objects.create(
+            film=film,
+            artwork_type="poster",
+            source_provider="tmdb",
+            source_reference="/poster-1.jpg",
+            image="film-artwork/poster-1"
+        )
+
+        second_poster = models.FilmArtwork.objects.create(
+            film=film,
+            artwork_type="poster",
+            source_provider="tmdb",
+            source_reference="/poster-2.jpg",
+            image="film-artwork/poster-2"
+        )
+
+        first_poster.select_for_display()
+        second_poster.select_for_display()
+
+        first_poster.refresh_from_db()
+        second_poster.refresh_from_db()
+
+        self.assertFalse(first_poster.is_selected)
+        self.assertTrue(second_poster.is_selected)
+
+    def test_selecting_poster_does_not_deselect_backdrop(self):
+        film = Film.objects.create(
+            title="Portrait of a Lady on Fire"
+        )
+
+        poster = models.FilmArtwork.objects.create(
+            film=film,
+            artwork_type="poster",
+            source_provider="tmdb",
+            source_reference="/poster.jpg",
+            image="film-artwork/poster"
+        )
+
+        backdrop = models.FilmArtwork.objects.create(
+            film=film,
+            artwork_type="backdrop",
+            source_provider="tmdb",
+            source_reference="/backdrop.jpg",
+            image="film-artwork/backdrop"
+        )
+
+        backdrop.select_for_display()
+        poster.select_for_display()
+
+        poster.refresh_from_db()
+        backdrop.refresh_from_db()
+
+        self.assertTrue(poster.is_selected)
+        self.assertTrue(backdrop.is_selected)
+
+    def test_selecting_tmdb_poster_updates_featured_image(self):
+        film = Film.objects.create(
+            title="Portrait of a Lady on Fire"
+        )
+
+        artwork = models.FilmArtwork.objects.create(
+            film=film,
+            artwork_type="poster",
+            source_provider="tmdb",
+            source_reference="/poster.jpg",
+            image="film-artwork/test-poster"
+        )
+
+        artwork.select_for_display()
+
+        film.refresh_from_db()
+
+        self.assertEqual(
+            film.featured_image.public_id,
+            "film-artwork/test-poster"
+        )
+        self.assertEqual(
+            film.featured_image_source,
+            Film.FeaturedImageSource.TMDB
+        )
+
+    def test_tmdb_poster_cannot_overwrite_manual_poster(self):
+        film = Film.objects.create(
+            title="Portrait of a Lady on Fire",
+            featured_image="manual/curated-poster",
+            featured_image_source=Film.FeaturedImageSource.MANUAL
+        )
+
+        artwork = models.FilmArtwork.objects.create(
+            film=film,
+            artwork_type="poster",
+            source_provider="tmdb",
+            source_reference="/poster.jpg",
+            image="film-artwork/tmdb-poster"
+        )
+
+        with self.assertRaises(ValidationError):
+            artwork.select_for_display()
+
+        film.refresh_from_db()
+        artwork.refresh_from_db()
+
+        self.assertEqual(
+            film.featured_image.public_id,
+            "manual/curated-poster"
+        )
+        self.assertEqual(
+            film.featured_image_source,
+            Film.FeaturedImageSource.MANUAL
+        )
+        self.assertFalse(artwork.is_selected)
+
+    def test_explicit_override_can_replace_manual_poster(self):
+        film = Film.objects.create(
+            title="Portrait of a Lady on Fire",
+            featured_image="manual/curated-poster",
+            featured_image_source=Film.FeaturedImageSource.MANUAL
+        )
+
+        artwork = models.FilmArtwork.objects.create(
+            film=film,
+            artwork_type="poster",
+            source_provider="tmdb",
+            source_reference="/poster.jpg",
+            image="film-artwork/tmdb-poster"
+        )
+
+        artwork.select_for_display(override_manual=True)
+
+        film.refresh_from_db()
+        artwork.refresh_from_db()
+
+        self.assertEqual(
+            film.featured_image.public_id,
+            "film-artwork/tmdb-poster"
+        )
+        self.assertEqual(
+            film.featured_image_source,
+            Film.FeaturedImageSource.TMDB
+        )
+        self.assertTrue(artwork.is_selected)
+
+    def test_poster_without_cloudinary_image_cannot_be_selected(self):
+        film = Film.objects.create(
+            title="Portrait of a Lady on Fire"
+        )
+
+        artwork = models.FilmArtwork.objects.create(
+            film=film,
+            artwork_type="poster",
+            source_provider="tmdb",
+            source_reference="/poster.jpg"
+        )
+
+        with self.assertRaises(ValidationError):
+            artwork.select_for_display()
+
+        artwork.refresh_from_db()
+        film.refresh_from_db()
+
+        self.assertFalse(artwork.is_selected)
+        self.assertEqual(
+            film.featured_image_source,
+            Film.FeaturedImageSource.PLACEHOLDER
+        )
+
+class FilmFeaturedImageSourceTest(TestCase):
+
+    def test_new_film_featured_image_source_defaults_to_placeholder(self):
+        film = Film.objects.create(
+            title="Portrait of a Lady on Fire"
+        )
+
+        self.assertEqual(
+            film.featured_image_source,
+            "placeholder"
+        )

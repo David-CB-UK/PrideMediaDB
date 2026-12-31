@@ -51,3 +51,13 @@ class TMDbClient:
         """Retrieve detailed movie information from TMDb."""
 
         return self.get(f"movie/{tmdb_id}")
+
+    def get_movie_images(self, tmdb_id):
+        """Retrieve a film's available posters, backdrops and other artwork from TMDb."""
+
+        return self.get(f"movie/{tmdb_id}/images")
+
+    def get_languages(self):
+        """Retrieve TMDb's supported language reference list."""
+
+        return self.get("configuration/languages")

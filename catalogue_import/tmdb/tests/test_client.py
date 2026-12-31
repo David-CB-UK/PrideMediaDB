@@ -148,7 +148,7 @@ class TMDbClientTests(SimpleTestCase):
 
     @patch("catalogue_import.tmdb.client.requests.Session.get")
     def test_get_movie_details_returns_movie_data(self, mock_get):
-        """Check that movie details are retrieved from the correct endpoint."""
+        """Check that the client requests the correct film details from TMDb."""
 
         expected_data = {
             "id": 47016,
@@ -171,3 +171,42 @@ class TMDbClientTests(SimpleTestCase):
             params=None,
             timeout=30,
         )
+
+    @patch("catalogue_import.tmdb.client.requests.Session.get")
+    def test_get_movie_images_returns_artwork_data(self, mock_get):
+        """Check that movie posters and backdrops are retrieved."""
+
+        expected_data = {
+            "id": 47016,
+            "posters": [
+                {
+                    "file_path": "/poster.jpg",
+                    "width": 1000,
+                    "height": 1500,
+                }
+            ],
+            "backdrops": [
+                {
+                    "file_path": "/backdrop.jpg",
+                    "width": 1920,
+                    "height": 1080,
+                }
+            ],
+        }
+
+        mock_response = Mock()
+        mock_response.json.return_value = expected_data
+        mock_get.return_value = mock_response
+
+        client = TMDbClient()
+        result = client.get_movie_images(47016)
+
+        self.assertEqual(result, expected_data)
+
+        mock_get.assert_called_once_with(
+            "https://api.themoviedb.org/3/movie/47016/images",
+            params=None,
+            timeout=30,
+        )
+
+        mock_response.raise_for_status.assert_called_once()

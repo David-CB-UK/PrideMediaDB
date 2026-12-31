@@ -99,3 +99,58 @@ class SourceAppearance(models.Model):
 
     def __str__(self):
         return f"{self.title or 'Unidentified work'} - {self.source_collection}"
+
+class TMDbEnrichmentAttempt(models.Model):
+    """Records the outcome of an individual TMDb enrichment attempt."""
+
+    STATUS_CHOICES = [
+        ("success", "Success"),
+        ("unmatched", "Unmatched"),
+        ("ambiguous", "Ambiguous"),
+        ("error", "Error"),
+    ]
+
+    film = models.ForeignKey(
+        "films.Film",
+        on_delete=models.CASCADE,
+        related_name="tmdb_enrichment_attempts",
+    )
+
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+    )
+
+    tmdb_id = models.CharField(
+        max_length=20,
+        blank=True,
+    )
+
+    reason = models.TextField(blank=True)
+
+    artwork_status = models.CharField(
+        max_length=20,
+        choices=[
+            ("success", "Success"),
+            ("error", "Error"),
+            ("skipped", "Skipped"),
+        ],
+        default="skipped",
+    )
+
+    artwork_reason = models.TextField(blank=True)
+
+    artwork_records_processed = models.PositiveIntegerField(default=0)
+
+    attempted_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-attempted_at"]
+
+        indexes = [
+            models.Index(fields=["film", "status"]),
+            models.Index(fields=["status", "attempted_at"]),
+        ]
+
+    def __str__(self):
+        return f"{self.film.title} - TMDb {self.status}"
