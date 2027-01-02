@@ -11,8 +11,28 @@
 
         <!-- Bootstrap CSS -->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-        <!-- CSS Style sheet-->
+        
         {% load static %}
+
+        <!-- Load the saved theme before the stylesheet to prevent a theme flash -->
+        <script>
+            // Retrieve the visitor's saved theme preference.
+            const savedTheme = localStorage.getItem("pridemediadb-theme");
+
+            // Use the saved theme, or default to dark mode.
+            let theme;
+
+            if (savedTheme === "light") {
+                theme = "light";
+            } else {
+                theme = "dark";
+            }
+
+            // Apply the selected theme to the HTML document.
+            document.documentElement.setAttribute("data-bs-theme", theme);
+        </script>
+        
+        <!-- CSS Style sheet-->
         <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
         {% block extra_css %}
@@ -23,33 +43,59 @@
         <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
 
             <div class="container-fluid px-4">
-                <!-- Dark logo image for light theme -->
-                <img src="{% static 'images/pridemediadb-logo-dark.png' %}" alt="PrideMediaDB" class="logo-for-dark-theme me-3">
-                <!-- Light logo image for dark theme -->
-                <img src="{% static 'images/pridemediadb-logo-light.png' %}" alt="PrideMediaDB" class="logo-for-light-theme me-3">
+                <a class="navbar-brand" href="{{ home_url }}">
+                    <!-- Black-background logo for dark theme -->
+                    <img src="{% static 'images/pridemediadb-logo-dark-transparent.png' %}" alt="PrideMediaDB" class="logo-for-dark-theme me-3">
+                    
+                    <!-- Transparent/light logo for light theme -->
+                    <img src="{% static 'images/pridemediadb-logo-light.png' %}" alt="PrideMediaDB" class="logo-for-light-theme me-3">               
+                </a>
 
-                <!-- Mobile navigation toggle button -->
-                <button class="navbar-toggler"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#mainNavbar"
-                        aria-controls="mainNavbar"
-                        aria-expanded="false"
-                        aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
 
-                <div class="collapse navbar-collapse justify-content-lg-start" id="mainNavbar">
-                    <div class="navbar-nav">
-                        <!-- Main site navigation links -->
-                        <a class="nav-link" href="{{ home_url }}">Home</a>
-                        <a class="nav-link" href="#">Browse Films</a>
-                        <a class="nav-link" href="#">Collections</a>
-                        <a class="nav-link" href="#">About</a>
-                    </div>
+            <!-- Mobile navigation toggle button -->
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Collapsible navigation links -->
+            <div class="collapse navbar-collapse justify-content-lg-start" id="mainNavbar">
+                <div class="navbar-nav">
+                    <!-- Main site navigation links -->
+                    <a class="nav-link" href="{{ home_url }}">Home</a>
+                    <a class="nav-link" href="#">Browse Films</a>
+                    <a class="nav-link" href="#">Collections</a>
+                    <a class="nav-link" href="#">About</a>
                 </div>
-            
             </div>
+
+            <!-- Theme switch: remains visible outside the mobile menu -->
+            <button
+                type="button"
+                class="theme-switch"
+                id="themeSwitch"
+                role="switch"
+                aria-checked="false"
+                aria-label="Switch to light theme"
+            >
+                <span class="theme-switch-icon theme-switch-sun">
+                    <img src="{% static 'images/sun.bootstrap.svg' %}" alt="" aria-hidden="true">
+                </span>
+
+                <span class="theme-switch-track">
+                    <span class="theme-switch-thumb"></span>
+                </span>
+
+                <span class="theme-switch-icon theme-switch-moon">
+                    <img src="{% static 'images/moon.bootstrap.svg' %}" alt="" aria-hidden="true">
+                </span>
+            </button>
+            
         </nav>
 
         <main class="container">
@@ -57,16 +103,54 @@
             {% endblock content %}
         </main>
 
+        <!-- footer -->
+        <footer class="container py-4 mt-5">
+            <p class="text-center mb-0">
+                <!-- automatically displays the current year -->
+                &copy; {% now "Y" %} PrideMediaDB. All rights reserved.
+            </p>
+        </footer>
+
         <!-- Bootstrap JavaScript bundle: enables the responsive navbar toggle -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- Theme switch: handles dark/light mode selection and saves the user's preference -->
+        <script>
+            // Wait for the page to finish loading.
+            document.addEventListener("DOMContentLoaded", function () {
+                const themeSwitch = document.getElementById("themeSwitch");
+                const htmlElement = document.documentElement;
+
+                // Stop if the theme switch is not present / on a page without the theme-switch button.
+                if (!themeSwitch) {
+                    return;
+                }
+
+                // Update the switch to reflect the active theme.
+                function updateThemeSwitch(theme) {
+                    const isDarkTheme = theme === "dark";
+
+                    themeSwitch.setAttribute("aria-checked", isDarkTheme);
+                    themeSwitch.setAttribute(
+                        "aria-label",
+                        isDarkTheme ? "Switch to light theme" : "Switch to dark theme"
+                    );
+                }
+
+                updateThemeSwitch(htmlElement.getAttribute("data-bs-theme"));
+
+                // Switch theme when the button is clicked.
+                themeSwitch.addEventListener("click", function () {
+                    const currentTheme = htmlElement.getAttribute("data-bs-theme");
+                    const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+                    htmlElement.setAttribute("data-bs-theme", newTheme);
+                    localStorage.setItem("pridemediadb-theme", newTheme);
+
+                    updateThemeSwitch(newTheme);
+                });
+            });
+        </script>
+
     </body>
-
-    <!-- footer -->
-    <footer class="container py-4 mt-5">
-        <p class="text-center mb-0">
-            <!-- automatically displays the current year -->
-            &copy; {% now "Y" %} PrideMediaDB. All rights reserved.
-        </p>
-    </footer>
-
 </html>
